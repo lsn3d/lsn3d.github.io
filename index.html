@@ -136,28 +136,38 @@ nav a:hover {color:var(--orange)}
 
 /* CATÁLOGO */
 
+
 .filters {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:9px;
-  margin-bottom:22px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+  margin-bottom: 25px;
 }
 
 .filter-btn {
-  background:#242424;
-  border:1px solid #383838;
-  color:white;
-  padding:9px 15px;
-  border-radius:25px;
-  cursor:pointer;
+  background: #1c1c1c;
+  border: 1px solid #383838;
+  color: #ddd;
+  padding: 13px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: bold;
+  text-align: center;
+  transition: .2s;
 }
 
-.filter-btn.active,.filter-btn:hover {
-  background:var(--orange);
-  border-color:var(--orange);
-  color:#111;
+.filter-btn.active {
+  background: #38200f;
+  border: 1px solid #ff7518;
+  color: #ff984e;
+  box-shadow: 0 0 0 1px #ff7518;
 }
+
+.filter-btn:hover {
+  border-color: #ff7518;
+}
+
 
 .search {
   display:block;
