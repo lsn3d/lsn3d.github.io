@@ -134,40 +134,60 @@ nav a:hover {color:var(--orange)}
   text-shadow:0 2px 5px #000;
 }
 
-/* CATÁLOGO */
-
+/* FILTROS DO CATÁLOGO */
 
 .filters {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-  gap: 10px;
-  margin-bottom: 25px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:9px;
+  max-width:950px;
+  margin:0 auto 25px;
 }
 
 .filter-btn {
-  background: #1c1c1c;
-  border: 1px solid #383838;
-  color: #ddd;
-  padding: 13px 12px;
-  border-radius: 9px;
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: bold;
-  text-align: center;
-  transition: .2s;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  min-height:43px;
+  padding:9px 13px;
+  background:#1c1c1c;
+  border:1px solid #383838;
+  border-radius:7px;
+  color:#ddd;
+  cursor:pointer;
+  font-size:13px;
+  font-weight:bold;
+  text-align:left;
+  transition:.2s;
 }
 
-.filter-btn.active {
-  background: #38200f;
-  border: 1px solid #ff7518;
-  color: #ff984e;
-  box-shadow: 0 0 0 1px #ff7518;
+.filter-btn::after {
+  content:"";
+  flex-shrink:0;
+  width:13px;
+  height:13px;
+  border:2px solid #777;
+  border-radius:50%;
+  background:transparent;
+  transition:.2s;
 }
 
 .filter-btn:hover {
-  border-color: #ff7518;
+  border-color:var(--orange);
 }
 
+.filter-btn.active {
+  background:#281b13;
+  border-color:var(--orange);
+  color:#ff984e;
+}
+
+.filter-btn.active::after {
+  border-color:var(--orange);
+  background:var(--orange);
+  box-shadow:inset 0 0 0 3px #281b13;
+}
 
 .search {
   display:block;
@@ -256,6 +276,23 @@ footer {
   .category-card {height:175px}
   .category-overlay {padding:12px}
   .category-overlay h3 {font-size:15px}
+
+  .filters {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:7px;
+  }
+
+  .filter-btn {
+    min-height:40px;
+    padding:8px 9px;
+    font-size:12px;
+  }
+
+  .filter-btn::after {
+    width:12px;
+    height:12px;
+  }
+
   .products {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .product-image,.image-placeholder {height:155px}
   .product-info {padding:11px}
@@ -285,16 +322,11 @@ footer {
   <a href="#categorias" class="button">EXPLORAR CATEGORIAS</a>
 </section>
 
-<!-- CATEGORIAS COM FOTOS -->
-
 <section class="section" id="categorias">
   <h2 class="section-title">Explore nossas categorias</h2>
   <p class="section-subtitle">Escolha o que você está procurando</p>
-
   <div class="categories" id="categories"></div>
 </section>
-
-<!-- TODOS OS PRODUTOS -->
 
 <section class="section" id="catalogo">
   <h2 class="section-title">Todos os produtos</h2>
@@ -328,92 +360,57 @@ footer {
 </footer>
 
 <script>
-
-// =====================================
-// CONFIGURAÇÕES
-// =====================================
-
 const whatsapp = "5524981829765";
 
-// =====================================
-// CATEGORIAS
-// Coloque uma foto para cada categoria
-// dentro da pasta imagens/categorias
-// =====================================
-
 const categorias = [
-  {
-    nome: "Personagens e figuras",
-    imagem: "imagens/categorias/figuras.jpg"
-  },
-  {
-    nome: "Decoração",
-    imagem: "imagens/categorias/decoracao.jpg"
-  },
-  {
-    nome: "Chaveiros",
-    imagem: "imagens/categorias/chaveiros.jpg"
-  },
-  {
-    nome: "Suportes e utilidades",
-    imagem: "imagens/categorias/suportes.jpg"
-  },
-  {
-    nome: "Personalizados",
-    imagem: "imagens/categorias/personalizados.jpg"
-  }
+  {nome:"Personagens e figuras",imagem:"imagens/categorias/figuras.jpg"},
+  {nome:"Decoração",imagem:"imagens/categorias/decoracao.jpg"},
+  {nome:"Chaveiros",imagem:"imagens/categorias/chaveiros.jpg"},
+  {nome:"Suportes e utilidades",imagem:"imagens/categorias/suportes.jpg"},
+  {nome:"Personalizados",imagem:"imagens/categorias/personalizados.jpg"}
 ];
-
-// =====================================
-// PRODUTOS
-// Altere nomes, preços, descrições e fotos
-// =====================================
 
 const produtos = [
   {
-    nome: "Personagem 3D",
-    categoria: "Personagens e figuras",
-    descricao: "Figura impressa em 3D.",
-    preco: "A definir",
-    imagem: "imagens/personagem.jpg"
+    nome:"Personagem 3D",
+    categoria:"Personagens e figuras",
+    descricao:"Figura impressa em 3D.",
+    preco:"A definir",
+    imagem:"imagens/personagem.jpg"
   },
   {
-    nome: "Suporte personalizado",
-    categoria: "Suportes e utilidades",
-    descricao: "Peça prática para o dia a dia.",
-    preco: "A definir",
-    imagem: "imagens/suporte.jpg"
+    nome:"Suporte personalizado",
+    categoria:"Suportes e utilidades",
+    descricao:"Peça prática para o dia a dia.",
+    preco:"A definir",
+    imagem:"imagens/suporte.jpg"
   },
   {
-    nome: "Chaveiro 3D",
-    categoria: "Chaveiros",
-    descricao: "Chaveiro criativo e personalizado.",
-    preco: "A definir",
-    imagem: "imagens/chaveiro.jpg"
+    nome:"Chaveiro 3D",
+    categoria:"Chaveiros",
+    descricao:"Chaveiro criativo e personalizado.",
+    preco:"A definir",
+    imagem:"imagens/chaveiro.jpg"
   },
   {
-    nome: "Decoração 3D",
-    categoria: "Decoração",
-    descricao: "Decore seu ambiente com criatividade.",
-    preco: "A definir",
-    imagem: "imagens/decoracao.jpg"
+    nome:"Decoração 3D",
+    categoria:"Decoração",
+    descricao:"Decore seu ambiente com criatividade.",
+    preco:"A definir",
+    imagem:"imagens/decoracao.jpg"
   },
   {
-    nome: "Peça personalizada",
-    categoria: "Personalizados",
-    descricao: "Um projeto feito conforme sua ideia.",
-    preco: "Sob consulta",
-    imagem: "imagens/personalizado.jpg"
+    nome:"Peça personalizada",
+    categoria:"Personalizados",
+    descricao:"Um projeto feito conforme sua ideia.",
+    preco:"Sob consulta",
+    imagem:"imagens/personalizado.jpg"
   }
 ];
 
-// =====================================
-// EXIBIÇÃO DAS CATEGORIAS
-// =====================================
-
 const categoriesContainer = document.getElementById("categories");
 
-categoriesContainer.innerHTML = categorias.map((categoria, index) => `
+categoriesContainer.innerHTML = categorias.map(categoria => `
   <div class="category-card" onclick="selecionarCategoria('${categoria.nome}')">
     <img
       src="${categoria.imagem}"
@@ -427,10 +424,6 @@ categoriesContainer.innerHTML = categorias.map((categoria, index) => `
   </div>
 `).join("");
 
-// =====================================
-// CATÁLOGO E FILTROS
-// =====================================
-
 let categoriaAtual = "Todos";
 
 const productsContainer = document.getElementById("products");
@@ -443,10 +436,12 @@ function criarFiltros() {
 
   filtersContainer.innerHTML = nomes.map(categoria => `
     <button
+      type="button"
       class="filter-btn ${categoria === categoriaAtual ? "active" : ""}"
+      aria-pressed="${categoria === categoriaAtual}"
       onclick="selecionarCategoria('${categoria}')"
     >
-      ${categoria}
+      <span>${categoria}</span>
     </button>
   `).join("");
 }
@@ -457,7 +452,7 @@ function selecionarCategoria(categoria) {
   mostrarProdutos();
 
   document.getElementById("catalogo").scrollIntoView({
-    behavior: "smooth"
+    behavior:"smooth"
   });
 }
 
@@ -510,7 +505,7 @@ function mostrarProdutos() {
   emptyMessage.style.display = filtrados.length ? "none" : "block";
 }
 
-searchInput.addEventListener("input", mostrarProdutos);
+searchInput.addEventListener("input",mostrarProdutos);
 
 document.getElementById("main-whatsapp").href =
   `https://wa.me/${whatsapp}`;
@@ -520,7 +515,7 @@ document.getElementById("year").textContent =
 
 criarFiltros();
 mostrarProdutos();
-
 </script>
+
 </body>
 </html>
