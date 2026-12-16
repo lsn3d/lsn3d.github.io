@@ -2,555 +2,515 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LSN Impressão 3D | Catálogo</title>
+<meta name="description" content="Produtos impressos em 3D, decoração, personagens, utilidades e personalizados.">
+<meta name="theme-color" content="#101010">
+<link rel="canonical" href="https://lsn3d.github.io/">
 
-  <title>LSN Impressão 3D | Catálogo de Produtos</title>
-  <meta name="description" content="Conheça os produtos da LSN Impressão 3D. Figuras, decoração, utilidades, chaveiros e peças personalizadas.">
-  <meta name="theme-color" content="#111111">
-  <link rel="canonical" href="https://lsn3d.github.io/">
+<style>
+:root {
+  --bg:#101010;
+  --card:#1c1c1c;
+  --orange:#ff7518;
+  --text:#f5f5f5;
+  --muted:#aaa;
+}
 
-  <style>
-    :root {
-      --bg: #101010;
-      --surface: #1b1b1b;
-      --surface2: #242424;
-      --orange: #ff7518;
-      --text: #f5f5f5;
-      --muted: #aaa;
-    }
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  line-height:1.6;
+}
+a {color:inherit;text-decoration:none}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+header {
+  background:#151515;
+  border-bottom:1px solid #303030;
+  padding:18px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.logo {font-size:25px;font-weight:900;letter-spacing:1px}
+.logo span {color:var(--orange)}
+nav {display:flex;gap:22px;flex-wrap:wrap}
+nav a {color:#ddd;font-size:14px}
+nav a:hover {color:var(--orange)}
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-    }
+.hero {
+  min-height:320px;
+  padding:65px 20px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(ellipse at center,#38200f,#17120e 45%,#101010 78%);
+}
+.hero h1 {font-size:clamp(32px,6vw,52px);line-height:1.15;margin-bottom:18px}
+.hero h1 span {color:var(--orange)}
+.hero p {color:#ccc;max-width:600px;margin-bottom:25px}
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+.button {
+  display:inline-block;
+  background:var(--orange);
+  color:#111;
+  padding:12px 22px;
+  border-radius:7px;
+  font-weight:bold;
+  transition:.2s;
+}
+.button:hover {background:#ff934b;transform:translateY(-2px)}
 
-    header {
-      background: #151515;
-      border-bottom: 1px solid #303030;
-      padding: 18px 6%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      flex-wrap: wrap;
-    }
+.section {padding:50px 6%;max-width:1400px;margin:auto}
+.section-title {text-align:center;font-size:29px;margin-bottom:8px}
+.section-subtitle {text-align:center;color:var(--muted);margin-bottom:30px}
 
-    .logo {
-      font-size: 25px;
-      font-weight: 900;
-      letter-spacing: 1px;
-    }
+/* CATEGORIAS */
 
-    .logo span {
-      color: var(--orange);
-    }
+.categories {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:18px;
+}
 
-    nav {
-      display: flex;
-      gap: 22px;
-      flex-wrap: wrap;
-    }
+.category-card {
+  position:relative;
+  height:220px;
+  border-radius:12px;
+  overflow:hidden;
+  cursor:pointer;
+  border:1px solid #333;
+  background:#242424;
+  transition:.25s;
+}
 
-    nav a {
-      color: #ddd;
-      font-size: 14px;
-    }
+.category-card:hover {
+  transform:translateY(-5px);
+  border-color:var(--orange);
+}
 
-    nav a:hover {
-      color: var(--orange);
-    }
+.category-card img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:.3s;
+}
 
-    .hero {
-      min-height: 340px;
-      padding: 75px 20px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background:
-        radial-gradient(ellipse at center, #38200f 0%, #17120e 40%, #101010 75%);
-    }
+.category-card:hover img {transform:scale(1.06)}
 
-    .hero h1 {
-      font-size: clamp(32px, 6vw, 52px);
-      line-height: 1.15;
-      margin-bottom: 18px;
-    }
+.category-placeholder {
+  display:none;
+  width:100%;
+  height:100%;
+  align-items:center;
+  justify-content:center;
+  color:var(--orange);
+  font-size:40px;
+  font-weight:bold;
+  background:linear-gradient(135deg,#303030,#151515);
+}
 
-    .hero h1 span {
-      color: var(--orange);
-    }
+.category-overlay {
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:flex-end;
+  padding:18px;
+  background:linear-gradient(transparent 20%,rgba(0,0,0,.88));
+}
 
-    .hero p {
-      color: #ccc;
-      max-width: 600px;
-      margin-bottom: 28px;
-    }
+.category-overlay h3 {
+  font-size:19px;
+  line-height:1.25;
+  text-shadow:0 2px 5px #000;
+}
 
-    .button {
-      display: inline-block;
-      background: var(--orange);
-      color: #111;
-      padding: 12px 24px;
-      border-radius: 7px;
-      font-weight: bold;
-      transition: .2s;
-    }
+/* CATÁLOGO */
 
-    .button:hover {
-      background: #ff934b;
-      transform: translateY(-2px);
-    }
+.filters {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-bottom:22px;
+}
 
-    .section {
-      padding: 55px 6%;
-      max-width: 1400px;
-      margin: auto;
-    }
+.filter-btn {
+  background:#242424;
+  border:1px solid #383838;
+  color:white;
+  padding:9px 15px;
+  border-radius:25px;
+  cursor:pointer;
+}
 
-    .section-title {
-      text-align: center;
-      font-size: 30px;
-      margin-bottom: 10px;
-    }
+.filter-btn.active,.filter-btn:hover {
+  background:var(--orange);
+  border-color:var(--orange);
+  color:#111;
+}
 
-    .section-subtitle {
-      text-align: center;
-      color: var(--muted);
-      margin-bottom: 30px;
-    }
+.search {
+  display:block;
+  width:100%;
+  max-width:420px;
+  margin:0 auto 28px;
+  padding:13px 16px;
+  border:1px solid #444;
+  border-radius:8px;
+  background:#1c1c1c;
+  color:white;
+  font-size:15px;
+}
 
-    .filters {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 25px;
-    }
+.products {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
 
-    .filter-btn {
-      background: var(--surface2);
-      border: 1px solid #383838;
-      color: white;
-      padding: 9px 16px;
-      border-radius: 30px;
-      cursor: pointer;
-      font-size: 14px;
-    }
+.product {
+  background:var(--card);
+  border:1px solid #303030;
+  border-radius:12px;
+  overflow:hidden;
+  transition:.2s;
+}
+.product:hover {transform:translateY(-4px);border-color:var(--orange)}
 
-    .filter-btn.active,
-    .filter-btn:hover {
-      background: var(--orange);
-      border-color: var(--orange);
-      color: #111;
-    }
+.product-image {
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  display:block;
+  background:#292929;
+}
 
-    .search {
-      display: block;
-      width: 100%;
-      max-width: 420px;
-      margin: 0 auto 30px;
-      padding: 13px 16px;
-      border: 1px solid #444;
-      border-radius: 8px;
-      background: var(--surface);
-      color: white;
-      font-size: 15px;
-    }
+.image-placeholder {
+  height:220px;
+  display:none;
+  place-items:center;
+  background:linear-gradient(135deg,#292929,#171717);
+  color:var(--orange);
+  font-size:40px;
+}
 
-    .products {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 22px;
-    }
+.product-info {padding:16px}
+.category-label {
+  color:var(--orange);
+  font-size:12px;
+  text-transform:uppercase;
+  font-weight:bold;
+}
+.product h3 {font-size:18px;margin:5px 0}
+.product-description {color:var(--muted);font-size:13px;min-height:40px;margin-bottom:10px}
+.price {font-size:20px;font-weight:bold;margin-bottom:13px}
+.product .button {display:block;text-align:center;padding:10px}
 
-    .product {
-      background: var(--surface);
-      border: 1px solid #303030;
-      border-radius: 12px;
-      overflow: hidden;
-      transition: .2s;
-    }
+.empty {display:none;text-align:center;color:var(--muted);padding:30px}
 
-    .product:hover {
-      transform: translateY(-5px);
-      border-color: var(--orange);
-    }
+.about {
+  background:#181818;
+  text-align:center;
+  padding:55px 20px;
+}
+.about p {color:#bbb;max-width:650px;margin:12px auto 0}
 
-    .product-image {
-      width: 100%;
-      height: 230px;
-      object-fit: cover;
-      display: block;
-      background: #292929;
-    }
+.contact {text-align:center;padding:55px 20px}
+.contact p {color:var(--muted);margin:10px 0 22px}
 
-    .image-placeholder {
-      height: 230px;
-      display: none;
-      place-items: center;
-      background: linear-gradient(135deg, #292929, #171717);
-      color: var(--orange);
-      font-size: 42px;
-    }
+footer {
+  background:#080808;
+  border-top:1px solid #292929;
+  text-align:center;
+  padding:22px;
+  color:#888;
+  font-size:13px;
+}
 
-    .product-info {
-      padding: 17px;
-    }
-
-    .category-label {
-      color: var(--orange);
-      font-size: 12px;
-      text-transform: uppercase;
-      font-weight: bold;
-    }
-
-    .product h3 {
-      font-size: 18px;
-      margin: 5px 0;
-    }
-
-    .product-description {
-      color: var(--muted);
-      font-size: 13px;
-      min-height: 42px;
-      margin-bottom: 12px;
-    }
-
-    .price {
-      font-size: 20px;
-      font-weight: bold;
-      margin-bottom: 14px;
-    }
-
-    .product .button {
-      display: block;
-      text-align: center;
-      padding: 10px;
-    }
-
-    .empty {
-      display: none;
-      text-align: center;
-      color: var(--muted);
-      padding: 30px;
-    }
-
-    .about {
-      background: #181818;
-      text-align: center;
-      padding: 55px 20px;
-    }
-
-    .about p {
-      color: #bbb;
-      max-width: 650px;
-      margin: 12px auto 0;
-    }
-
-    .contact {
-      text-align: center;
-      padding: 55px 20px;
-    }
-
-    .contact p {
-      color: var(--muted);
-      margin: 10px 0 22px;
-    }
-
-    footer {
-      background: #080808;
-      border-top: 1px solid #292929;
-      text-align: center;
-      padding: 22px;
-      color: #888;
-      font-size: 13px;
-    }
-
-    @media (max-width: 600px) {
-      header {
-        justify-content: center;
-        text-align: center;
-      }
-
-      nav {
-        justify-content: center;
-        gap: 15px;
-      }
-
-      .hero {
-        min-height: 300px;
-        padding: 55px 20px;
-      }
-
-      .section {
-        padding: 40px 5%;
-      }
-
-      .products {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-      }
-
-      .product-image,
-      .image-placeholder {
-        height: 160px;
-      }
-
-      .product-info {
-        padding: 12px;
-      }
-
-      .product h3 {
-        font-size: 15px;
-      }
-
-      .product-description {
-        font-size: 12px;
-      }
-
-      .price {
-        font-size: 17px;
-      }
-
-      .product .button {
-        font-size: 12px;
-        padding: 9px 5px;
-      }
-    }
-  </style>
+@media(max-width:600px) {
+  header {justify-content:center;text-align:center}
+  nav {justify-content:center;gap:15px}
+  .hero {min-height:280px;padding:50px 20px}
+  .section {padding:38px 5%}
+  .categories {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .category-card {height:175px}
+  .category-overlay {padding:12px}
+  .category-overlay h3 {font-size:15px}
+  .products {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .product-image,.image-placeholder {height:155px}
+  .product-info {padding:11px}
+  .product h3 {font-size:15px}
+  .product-description {font-size:12px}
+  .price {font-size:17px}
+  .product .button {font-size:12px;padding:9px 4px}
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <a href="#" class="logo">LSN <span>3D</span></a>
+<header>
+  <a href="#" class="logo">LSN <span>3D</span></a>
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#categorias">Categorias</a>
+    <a href="#catalogo">Produtos</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
 
-    <nav>
-      <a href="#inicio">Início</a>
-      <a href="#catalogo">Produtos</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#contato">Contato</a>
-    </nav>
-  </header>
+<section class="hero" id="inicio">
+  <h1>Ideias que ganham<br><span>forma em 3D</span></h1>
+  <p>Personagens, decoração, utilidades e criações personalizadas. Explore nosso catálogo!</p>
+  <a href="#categorias" class="button">EXPLORAR CATEGORIAS</a>
+</section>
 
-  <section class="hero" id="inicio">
-    <h1>Ideias que ganham<br><span>forma em 3D</span></h1>
-    <p>
-      Peças criativas, decoração, personagens e produtos personalizados.
-      Conheça nosso catálogo!
-    </p>
-    <a href="#catalogo" class="button">VER PRODUTOS</a>
-  </section>
+<!-- CATEGORIAS COM FOTOS -->
 
-  <section class="section" id="catalogo">
-    <h2 class="section-title">Nosso catálogo</h2>
-    <p class="section-subtitle">
-      Encontre seu próximo produto favorito!
-    </p>
+<section class="section" id="categorias">
+  <h2 class="section-title">Explore nossas categorias</h2>
+  <p class="section-subtitle">Escolha o que você está procurando</p>
 
-    <div class="filters" id="filters"></div>
+  <div class="categories" id="categories"></div>
+</section>
 
-    <input
-      class="search"
-      type="search"
-      id="search"
-      placeholder="Pesquisar produto..."
+<!-- TODOS OS PRODUTOS -->
+
+<section class="section" id="catalogo">
+  <h2 class="section-title">Todos os produtos</h2>
+  <p class="section-subtitle">Pesquise ou filtre os produtos disponíveis</p>
+
+  <div class="filters" id="filters"></div>
+
+  <input class="search" type="search" id="search" placeholder="Pesquisar produto...">
+
+  <div class="products" id="products"></div>
+  <p class="empty" id="empty">Nenhum produto encontrado.</p>
+</section>
+
+<section class="about" id="sobre">
+  <h2 class="section-title">Sobre a LSN 3D</h2>
+  <p>
+    Transformamos ideias em peças impressas em 3D.
+    Trabalhamos com produtos criativos, utilidades, decoração
+    e projetos personalizados.
+  </p>
+</section>
+
+<section class="contact" id="contato">
+  <h2 class="section-title">Gostou de algum produto?</h2>
+  <p>Entre em contato pelo WhatsApp para consultar disponibilidade e fazer seu pedido.</p>
+  <a class="button" id="main-whatsapp" href="#" target="_blank">FALAR PELO WHATSAPP</a>
+</section>
+
+<footer>
+  © <span id="year"></span> LSN Impressão 3D. Todos os direitos reservados.
+</footer>
+
+<script>
+
+// =====================================
+// CONFIGURAÇÕES
+// =====================================
+
+const whatsapp = "5524981829765";
+
+// =====================================
+// CATEGORIAS
+// Coloque uma foto para cada categoria
+// dentro da pasta imagens/categorias
+// =====================================
+
+const categorias = [
+  {
+    nome: "Personagens e figuras",
+    imagem: "imagens/categorias/figuras.jpg"
+  },
+  {
+    nome: "Decoração",
+    imagem: "imagens/categorias/decoracao.jpg"
+  },
+  {
+    nome: "Chaveiros",
+    imagem: "imagens/categorias/chaveiros.jpg"
+  },
+  {
+    nome: "Suportes e utilidades",
+    imagem: "imagens/categorias/suportes.jpg"
+  },
+  {
+    nome: "Personalizados",
+    imagem: "imagens/categorias/personalizados.jpg"
+  }
+];
+
+// =====================================
+// PRODUTOS
+// Altere nomes, preços, descrições e fotos
+// =====================================
+
+const produtos = [
+  {
+    nome: "Personagem 3D",
+    categoria: "Personagens e figuras",
+    descricao: "Figura impressa em 3D.",
+    preco: "A definir",
+    imagem: "imagens/personagem.jpg"
+  },
+  {
+    nome: "Suporte personalizado",
+    categoria: "Suportes e utilidades",
+    descricao: "Peça prática para o dia a dia.",
+    preco: "A definir",
+    imagem: "imagens/suporte.jpg"
+  },
+  {
+    nome: "Chaveiro 3D",
+    categoria: "Chaveiros",
+    descricao: "Chaveiro criativo e personalizado.",
+    preco: "A definir",
+    imagem: "imagens/chaveiro.jpg"
+  },
+  {
+    nome: "Decoração 3D",
+    categoria: "Decoração",
+    descricao: "Decore seu ambiente com criatividade.",
+    preco: "A definir",
+    imagem: "imagens/decoracao.jpg"
+  },
+  {
+    nome: "Peça personalizada",
+    categoria: "Personalizados",
+    descricao: "Um projeto feito conforme sua ideia.",
+    preco: "Sob consulta",
+    imagem: "imagens/personalizado.jpg"
+  }
+];
+
+// =====================================
+// EXIBIÇÃO DAS CATEGORIAS
+// =====================================
+
+const categoriesContainer = document.getElementById("categories");
+
+categoriesContainer.innerHTML = categorias.map((categoria, index) => `
+  <div class="category-card" onclick="selecionarCategoria('${categoria.nome}')">
+    <img
+      src="${categoria.imagem}"
+      alt="${categoria.nome}"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
     >
+    <div class="category-placeholder">3D</div>
+    <div class="category-overlay">
+      <h3>${categoria.nome}</h3>
+    </div>
+  </div>
+`).join("");
 
-    <div class="products" id="products"></div>
+// =====================================
+// CATÁLOGO E FILTROS
+// =====================================
 
-    <p class="empty" id="empty">
-      Nenhum produto encontrado.
-    </p>
-  </section>
+let categoriaAtual = "Todos";
 
-  <section class="about" id="sobre">
-    <h2 class="section-title">Sobre a LSN 3D</h2>
-    <p>
-      Transformamos ideias em peças impressas em 3D.
-      Trabalhamos com produtos criativos, utilidades, decoração
-      e projetos personalizados.
-    </p>
-  </section>
+const productsContainer = document.getElementById("products");
+const filtersContainer = document.getElementById("filters");
+const searchInput = document.getElementById("search");
+const emptyMessage = document.getElementById("empty");
 
-  <section class="contact" id="contato">
-    <h2 class="section-title">Gostou de algum produto?</h2>
-    <p>
-      Entre em contato pelo WhatsApp para consultar disponibilidade,
-      personalização e fazer seu pedido.
-    </p>
-    <a class="button" id="main-whatsapp" href="#" target="_blank">
-      FALAR PELO WHATSAPP
-    </a>
-  </section>
+function criarFiltros() {
+  const nomes = ["Todos", ...categorias.map(c => c.nome)];
 
-  <footer>
-    © <span id="year"></span> LSN Impressão 3D. Todos os direitos reservados.
-  </footer>
+  filtersContainer.innerHTML = nomes.map(categoria => `
+    <button
+      class="filter-btn ${categoria === categoriaAtual ? "active" : ""}"
+      onclick="selecionarCategoria('${categoria}')"
+    >
+      ${categoria}
+    </button>
+  `).join("");
+}
 
-  <script>
-    // ==========================================
-    // CONFIGURAÇÕES DA LOJA
-    // ==========================================
+function selecionarCategoria(categoria) {
+  categoriaAtual = categoria;
+  criarFiltros();
+  mostrarProdutos();
 
-    // Número com código do país e DDD, somente números.
-    const whatsapp = "5524981829765";
+  document.getElementById("catalogo").scrollIntoView({
+    behavior: "smooth"
+  });
+}
 
-    // ==========================================
-    // CADASTRO DOS PRODUTOS
-    // Para adicionar produtos, copie um dos exemplos.
-    // A imagem deve ficar dentro da pasta "imagens".
-    // ==========================================
+function mostrarProdutos() {
+  const pesquisa = searchInput.value.toLowerCase();
 
-    const produtos = [
-      {
-        nome: "Personagem 3D",
-        categoria: "Personagens e figuras",
-        descricao: "Figura impressa em 3D.",
-        preco: "A definir",
-        imagem: "imagens/personagem.jpg"
-      },
-      {
-        nome: "Suporte personalizado",
-        categoria: "Suportes e utilidades",
-        descricao: "Peça prática para o dia a dia.",
-        preco: "A definir",
-        imagem: "imagens/suporte.jpg"
-      },
-      {
-        nome: "Chaveiro 3D",
-        categoria: "Chaveiros",
-        descricao: "Chaveiro criativo e personalizado.",
-        preco: "A definir",
-        imagem: "imagens/chaveiro.jpg"
-      },
-      {
-        nome: "Decoração 3D",
-        categoria: "Decoração",
-        descricao: "Decore seu ambiente com criatividade.",
-        preco: "A definir",
-        imagem: "imagens/decoracao.jpg"
-      },
-      {
-        nome: "Peça personalizada",
-        categoria: "Personalizados",
-        descricao: "Um projeto feito conforme sua ideia.",
-        preco: "Sob consulta",
-        imagem: "imagens/personalizado.jpg"
-      }
-    ];
+  const filtrados = produtos.filter(produto => {
+    const combinaCategoria =
+      categoriaAtual === "Todos" ||
+      produto.categoria === categoriaAtual;
 
-    // ==========================================
-    // FUNCIONAMENTO DO CATÁLOGO
-    // ==========================================
+    const combinaPesquisa =
+      produto.nome.toLowerCase().includes(pesquisa) ||
+      produto.descricao.toLowerCase().includes(pesquisa) ||
+      produto.categoria.toLowerCase().includes(pesquisa);
 
-    let categoriaAtual = "Todos";
+    return combinaCategoria && combinaPesquisa;
+  });
 
-    const productsContainer = document.getElementById("products");
-    const filtersContainer = document.getElementById("filters");
-    const searchInput = document.getElementById("search");
-    const emptyMessage = document.getElementById("empty");
+  productsContainer.innerHTML = filtrados.map(produto => {
+    const mensagem = encodeURIComponent(
+      `Olá! Tenho interesse no produto: ${produto.nome}.`
+    );
 
-    function criarFiltros() {
-      const categorias = [
-        "Todos",
-        ...new Set(produtos.map(p => p.categoria))
-      ];
-
-      filtersContainer.innerHTML = categorias.map(categoria => `
-        <button
-          class="filter-btn ${categoria === categoriaAtual ? "active" : ""}"
-          onclick="selecionarCategoria('${categoria.replace(/'/g, "\\'")}')"
+    return `
+      <article class="product">
+        <img
+          class="product-image"
+          src="${produto.imagem}"
+          alt="${produto.nome}"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"
         >
-          ${categoria}
-        </button>
-      `).join("");
-    }
+        <div class="image-placeholder">3D</div>
 
-    function selecionarCategoria(categoria) {
-      categoriaAtual = categoria;
-      criarFiltros();
-      mostrarProdutos();
-    }
+        <div class="product-info">
+          <span class="category-label">${produto.categoria}</span>
+          <h3>${produto.nome}</h3>
+          <p class="product-description">${produto.descricao}</p>
+          <div class="price">${produto.preco}</div>
+          <a class="button"
+            href="https://wa.me/${whatsapp}?text=${mensagem}"
+            target="_blank">
+            CONSULTAR / PEDIR
+          </a>
+        </div>
+      </article>
+    `;
+  }).join("");
 
-    function mostrarProdutos() {
-      const pesquisa = searchInput.value.toLowerCase();
+  emptyMessage.style.display = filtrados.length ? "none" : "block";
+}
 
-      const filtrados = produtos.filter(produto => {
-        const combinaCategoria =
-          categoriaAtual === "Todos" ||
-          produto.categoria === categoriaAtual;
+searchInput.addEventListener("input", mostrarProdutos);
 
-        const combinaPesquisa =
-          produto.nome.toLowerCase().includes(pesquisa) ||
-          produto.descricao.toLowerCase().includes(pesquisa) ||
-          produto.categoria.toLowerCase().includes(pesquisa);
+document.getElementById("main-whatsapp").href =
+  `https://wa.me/${whatsapp}`;
 
-        return combinaCategoria && combinaPesquisa;
-      });
+document.getElementById("year").textContent =
+  new Date().getFullYear();
 
-      productsContainer.innerHTML = filtrados.map((produto, index) => {
-        const mensagem = encodeURIComponent(
-          `Olá! Tenho interesse no produto: ${produto.nome}.`
-        );
+criarFiltros();
+mostrarProdutos();
 
-        return `
-          <article class="product">
-            <img
-              class="product-image"
-              src="${produto.imagem}"
-              alt="${produto.nome}"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
-            >
-            <div class="image-placeholder">3D</div>
-
-            <div class="product-info">
-              <span class="category-label">${produto.categoria}</span>
-              <h3>${produto.nome}</h3>
-              <p class="product-description">${produto.descricao}</p>
-              <div class="price">${produto.preco}</div>
-              <a
-                class="button"
-                href="https://wa.me/${whatsapp}?text=${mensagem}"
-                target="_blank"
-              >
-                CONSULTAR / PEDIR
-              </a>
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      emptyMessage.style.display = filtrados.length ? "none" : "block";
-    }
-
-    searchInput.addEventListener("input", mostrarProdutos);
-
-    document.getElementById("main-whatsapp").href =
-      `https://wa.me/${whatsapp}`;
-
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-
-    criarFiltros();
-    mostrarProdutos();
-  </script>
-
+</script>
 </body>
 </html>
