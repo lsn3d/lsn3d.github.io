@@ -1,990 +1,556 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-
-    <script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "Locksmith",
-    "name": "Chaveiro Siderlândia",
-    "url": "https://chaveirosiderlandia.github.io/",
-    "telephone": "+55 24 98182-9765",
-    "image": "https://chaveirosiderlandia.github.io/imagens/perfilchaveiro.webp",
-
-    "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Avenida Presidente Kennedy, 6171",
-        "addressLocality": "Volta Redonda",
-        "addressRegion": "RJ",
-        "addressCountry": "BR"
-    },
-
-    "areaServed": {
-        "@type": "City",
-        "name": "Volta Redonda"
-    },
-
-    "openingHoursSpecification": [
-        {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": [
-                "Monday",
-                "Tuesday",
-                "Wednesday",
-                "Thursday",
-                "Friday"
-            ],
-            "opens": "08:30",
-            "closes": "11:30"
-        },
-        {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": [
-                "Monday",
-                "Tuesday",
-                "Wednesday",
-                "Thursday",
-                "Friday"
-            ],
-            "opens": "13:30",
-            "closes": "17:00"
-        },
-        {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": "Saturday",
-            "opens": "08:30",
-            "closes": "12:00"
-        }
-    ],
-
-    "sameAs": [
-        "https://www.instagram.com/chaveiro_siderlandia/"
-    ]
-}
-</script>
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description"
-    content="Chaveiro Siderlândia em Volta Redonda - RJ. Cópias e confecção de chaves, abertura de portas, portões e automóveis, fechaduras, cilindros e afiação de alicates de cutícula e tesouras. Atendimento emergencial 24 horas.">
-
-    <meta name="keywords"
-    content="chaveiro Siderlândia, chaveiro Volta Redonda, chaveiro em Volta Redonda, cópia de chaves, confecção de chaves, chaveiro automotivo, abertura de portas, abertura de carros, fechaduras, cilindros, afiação de alicates, afiação de tesouras">
-
-<meta name="author" content="Chaveiro Siderlândia">
-
-<link rel="canonical" href="https://chaveirosiderlandia.github.io/">
-    <title>Chaveiro Siderlândia | Volta Redonda - RJ</title>
-
-    <style>
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background-color: #0b0b0b;
-            color: #ffffff;
-            line-height: 1.6;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        /* =========================
-           CORES PRINCIPAIS
-        ========================= */
-
-        :root {
-            --preto: #0b0b0b;
-            --preto-claro: #151515;
-            --dourado: #d4af37;
-            --dourado-claro: #f0d77a;
-            --branco: #ffffff;
-            --cinza: #bdbdbd;
-        }
-
-        /* =========================
-           CABEÇALHO
-        ========================= */
-
-        header {
-            width: 100%;
-            background-color: #080808;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.35);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .navbar {
-            max-width: 1200px;
-            margin: auto;
-            padding: 18px 25px;
-
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .logo {
-            font-size: 25px;
-            font-weight: bold;
-            color: var(--dourado);
-        }
-
-        .logo span {
-            color: white;
-        }
-
-        nav {
-            display: flex;
-            gap: 25px;
-        }
-
-        nav a {
-            color: white;
-            font-size: 15px;
-            transition: 0.3s;
-        }
-
-        nav a:hover {
-            color: var(--dourado);
-        }
-
-        /* =========================
-           HERO
-        ========================= */
-
-        .hero {
-            min-height: 650px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            text-align: center;
-
-            padding: 80px 20px;
-
-            background:
-                radial-gradient(
-                    circle at center,
-                    rgba(212, 175, 55, 0.12),
-                    transparent 45%
-                ),
-                #0b0b0b;
-        }
-
-        .hero-content {
-            max-width: 850px;
-        }
-
-        .hero h1 {
-            font-size: 58px;
-            margin-bottom: 15px;
-            color: var(--dourado);
-        }
-
-        .hero h2 {
-            font-size: 28px;
-            margin-bottom: 20px;
-        }
-
-        .hero p {
-            color: var(--cinza);
-            font-size: 18px;
-            max-width: 700px;
-            margin: 0 auto 35px;
-        }
-
-        .botoes {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .botao {
-            display: inline-block;
-            padding: 14px 28px;
-
-            border-radius: 6px;
-
-            font-weight: bold;
-
-            transition: 0.3s;
-        }
-
-        .botao-dourado {
-            background-color: var(--dourado);
-            color: #000000;
-        }
-
-        .botao-dourado:hover {
-            background-color: var(--dourado-claro);
-            transform: translateY(-2px);
-        }
-
-        .botao-outline {
-            border: 1px solid var(--dourado);
-            color: var(--dourado);
-        }
-
-        .botao-outline:hover {
-            background-color: var(--dourado);
-            color: #000000;
-        }
-
-        /* =========================
-           SEÇÕES
-        ========================= */
-
-        section {
-            padding: 80px 20px;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: auto;
-        }
-
-        .titulo-secao {
-            text-align: center;
-            margin-bottom: 50px;
-        }
-
-        .titulo-secao h2 {
-            color: var(--dourado);
-            font-size: 36px;
-            margin-bottom: 10px;
-        }
-
-        .titulo-secao p {
-            color: var(--cinza);
-        }
-
-        /* =========================
-           SERVIÇOS
-        ========================= */
-
-        #servicos {
-            background-color: #101010;
-        }
-
-        .servicos-grid {
-            display: grid;
-
-            grid-template-columns:
-                repeat(3, 1fr);
-
-            gap: 20px;
-        }
-
-        .servico {
-            background-color: var(--preto-claro);
-
-            border: 1px solid #292929;
-
-            border-radius: 10px;
-
-            padding: 30px 25px;
-
-            transition: 0.3s;
-        }
-
-        .servico:hover {
-            transform: translateY(-5px);
-
-            border-color: var(--dourado);
-
-            box-shadow:
-                0 10px 30px
-                rgba(212, 175, 55, 0.10);
-        }
-
-        .servico-icon {
-            font-size: 38px;
-            margin-bottom: 15px;
-        }
-
-        .servico h3 {
-            color: var(--dourado);
-            margin-bottom: 10px;
-            font-size: 21px;
-        }
-
-        .servico p {
-            color: var(--cinza);
-            font-size: 15px;
-        }
-
-        /* =========================
-           SOBRE
-        ========================= */
-
-        .sobre {
-            display: grid;
-
-            grid-template-columns:
-                1fr 1fr;
-
-            gap: 50px;
-
-            align-items: center;
-        }
-
-        .sobre-texto h2 {
-            color: var(--dourado);
-            font-size: 36px;
-            margin-bottom: 20px;
-        }
-
-        .sobre-texto p {
-            color: var(--cinza);
-            margin-bottom: 15px;
-        }
-
-        .destaque {
-            border-left: 3px solid var(--dourado);
-            padding-left: 20px;
-            margin-top: 25px;
-        }
-
-        /* =========================
-           CONTATO
-        ========================= */
-
-        #contato {
-            background-color: #101010;
-        }
-
-        .contato-grid {
-            display: grid;
-
-            grid-template-columns:
-                1fr 1fr;
-
-            gap: 30px;
-        }
-
-        .contato-box {
-            background-color: var(--preto-claro);
-
-            padding: 30px;
-
-            border-radius: 10px;
-
-            border: 1px solid #292929;
-        }
-
-        .contato-box h3 {
-            color: var(--dourado);
-            margin-bottom: 15px;
-        }
-
-        .contato-box p {
-            color: var(--cinza);
-            margin-bottom: 10px;
-        }
-
-        /* =========================
-           RODAPÉ
-        ========================= */
-
-        footer {
-            background-color: #050505;
-
-            text-align: center;
-
-            padding: 35px 20px;
-
-            border-top:
-                1px solid rgba(212, 175, 55, 0.3);
-        }
-
-        footer p {
-            color: #888;
-            font-size: 14px;
-        }
-
-        footer strong {
-            color: var(--dourado);
-        }
-
-        /* =========================
-           RESPONSIVIDADE
-        ========================= */
-
-        @media (max-width: 800px) {
-
-            nav {
-                display: none;
-            }
-
-            .hero h1 {
-                font-size: 42px;
-            }
-
-            .hero h2 {
-                font-size: 23px;
-            }
-
-            .hero p {
-                font-size: 16px;
-            }
-
-            .servicos-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .sobre {
-                grid-template-columns: 1fr;
-            }
-
-            .contato-grid {
-                grid-template-columns: 1fr;
-            }
-
-        }
-
-        @media (max-width: 450px) {
-
-            .hero {
-                min-height: 580px;
-            }
-
-            .hero h1 {
-                font-size: 35px;
-            }
-
-            .hero h2 {
-                font-size: 20px;
-            }
-
-            .botao {
-                width: 100%;
-                max-width: 300px;
-            }
-
-            .titulo-secao h2 {
-                font-size: 30px;
-            }
-
-        }
-
-    </style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>LSN Impressão 3D | Catálogo de Produtos</title>
+  <meta name="description" content="Conheça os produtos da LSN Impressão 3D. Figuras, decoração, utilidades, chaveiros e peças personalizadas.">
+  <meta name="theme-color" content="#111111">
+  <link rel="canonical" href="https://lsn3d.github.io/">
+
+  <style>
+    :root {
+      --bg: #101010;
+      --surface: #1b1b1b;
+      --surface2: #242424;
+      --orange: #ff7518;
+      --text: #f5f5f5;
+      --muted: #aaa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      background: #151515;
+      border-bottom: 1px solid #303030;
+      padding: 18px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--orange);
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #ddd;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: var(--orange);
+    }
+
+    .hero {
+      min-height: 340px;
+      padding: 75px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse at center, #38200f 0%, #17120e 40%, #101010 75%);
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 6vw, 52px);
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--orange);
+    }
+
+    .hero p {
+      color: #ccc;
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--orange);
+      color: #111;
+      padding: 12px 24px;
+      border-radius: 7px;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    .button:hover {
+      background: #ff934b;
+      transform: translateY(-2px);
+    }
+
+    .section {
+      padding: 55px 6%;
+      max-width: 1400px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 30px;
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    .filter-btn {
+      background: var(--surface2);
+      border: 1px solid #383838;
+      color: white;
+      padding: 9px 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #111;
+    }
+
+    .search {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto 30px;
+      padding: 13px 16px;
+      border: 1px solid #444;
+      border-radius: 8px;
+      background: var(--surface);
+      color: white;
+      font-size: 15px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .product {
+      background: var(--surface);
+      border: 1px solid #303030;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: .2s;
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+      border-color: var(--orange);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+      background: #292929;
+    }
+
+    .image-placeholder {
+      height: 230px;
+      display: none;
+      place-items: center;
+      background: linear-gradient(135deg, #292929, #171717);
+      color: var(--orange);
+      font-size: 42px;
+    }
+
+    .product-info {
+      padding: 17px;
+    }
+
+    .category-label {
+      color: var(--orange);
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+
+    .product h3 {
+      font-size: 18px;
+      margin: 5px 0;
+    }
+
+    .product-description {
+      color: var(--muted);
+      font-size: 13px;
+      min-height: 42px;
+      margin-bottom: 12px;
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    .product .button {
+      display: block;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .empty {
+      display: none;
+      text-align: center;
+      color: var(--muted);
+      padding: 30px;
+    }
+
+    .about {
+      background: #181818;
+      text-align: center;
+      padding: 55px 20px;
+    }
+
+    .about p {
+      color: #bbb;
+      max-width: 650px;
+      margin: 12px auto 0;
+    }
+
+    .contact {
+      text-align: center;
+      padding: 55px 20px;
+    }
+
+    .contact p {
+      color: var(--muted);
+      margin: 10px 0 22px;
+    }
+
+    footer {
+      background: #080808;
+      border-top: 1px solid #292929;
+      text-align: center;
+      padding: 22px;
+      color: #888;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        justify-content: center;
+        text-align: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .hero {
+        min-height: 300px;
+        padding: 55px 20px;
+      }
+
+      .section {
+        padding: 40px 5%;
+      }
+
+      .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .product-image,
+      .image-placeholder {
+        height: 160px;
+      }
+
+      .product-info {
+        padding: 12px;
+      }
+
+      .product h3 {
+        font-size: 15px;
+      }
+
+      .product-description {
+        font-size: 12px;
+      }
+
+      .price {
+        font-size: 17px;
+      }
+
+      .product .button {
+        font-size: 12px;
+        padding: 9px 5px;
+      }
+    }
+  </style>
 </head>
-
 
 <body>
 
+  <header>
+    <a href="#" class="logo">LSN <span>3D</span></a>
 
-    <!-- =========================
-         CABEÇALHO
-    ========================= -->
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#catalogo">Produtos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
 
-    <header>
+  <section class="hero" id="inicio">
+    <h1>Ideias que ganham<br><span>forma em 3D</span></h1>
+    <p>
+      Peças criativas, decoração, personagens e produtos personalizados.
+      Conheça nosso catálogo!
+    </p>
+    <a href="#catalogo" class="button">VER PRODUTOS</a>
+  </section>
 
-        <div class="navbar">
+  <section class="section" id="catalogo">
+    <h2 class="section-title">Nosso catálogo</h2>
+    <p class="section-subtitle">
+      Encontre seu próximo produto favorito!
+    </p>
 
-            <a href="#" class="logo">
-                Chaveiro <span>Siderlândia</span>
-            </a>
+    <div class="filters" id="filters"></div>
 
-            <nav>
+    <input
+      class="search"
+      type="search"
+      id="search"
+      placeholder="Pesquisar produto..."
+    >
 
-                <a href="#inicio">
-                    Início
-                </a>
+    <div class="products" id="products"></div>
 
-                <a href="#servicos">
-                    Serviços
-                </a>
+    <p class="empty" id="empty">
+      Nenhum produto encontrado.
+    </p>
+  </section>
 
-                <a href="#sobre">
-                    Sobre
-                </a>
+  <section class="about" id="sobre">
+    <h2 class="section-title">Sobre a LSN 3D</h2>
+    <p>
+      Transformamos ideias em peças impressas em 3D.
+      Trabalhamos com produtos criativos, utilidades, decoração
+      e projetos personalizados.
+    </p>
+  </section>
 
-                <a href="#contato">
-                    Contato
-                </a>
+  <section class="contact" id="contato">
+    <h2 class="section-title">Gostou de algum produto?</h2>
+    <p>
+      Entre em contato pelo WhatsApp para consultar disponibilidade,
+      personalização e fazer seu pedido.
+    </p>
+    <a class="button" id="main-whatsapp" href="#" target="_blank">
+      FALAR PELO WHATSAPP
+    </a>
+  </section>
 
-            </nav>
+  <footer>
+    © <span id="year"></span> LSN Impressão 3D. Todos os direitos reservados.
+  </footer>
 
-        </div>
+  <script>
+    // ==========================================
+    // CONFIGURAÇÕES DA LOJA
+    // ==========================================
 
-    </header>
+    // Número com código do país e DDD, somente números.
+    const whatsapp = "5524981829765";
 
+    // ==========================================
+    // CADASTRO DOS PRODUTOS
+    // Para adicionar produtos, copie um dos exemplos.
+    // A imagem deve ficar dentro da pasta "imagens".
+    // ==========================================
 
-    <!-- =========================
-         INÍCIO
-    ========================= -->
+    const produtos = [
+      {
+        nome: "Personagem 3D",
+        categoria: "Personagens e figuras",
+        descricao: "Figura impressa em 3D.",
+        preco: "A definir",
+        imagem: "imagens/personagem.jpg"
+      },
+      {
+        nome: "Suporte personalizado",
+        categoria: "Suportes e utilidades",
+        descricao: "Peça prática para o dia a dia.",
+        preco: "A definir",
+        imagem: "imagens/suporte.jpg"
+      },
+      {
+        nome: "Chaveiro 3D",
+        categoria: "Chaveiros",
+        descricao: "Chaveiro criativo e personalizado.",
+        preco: "A definir",
+        imagem: "imagens/chaveiro.jpg"
+      },
+      {
+        nome: "Decoração 3D",
+        categoria: "Decoração",
+        descricao: "Decore seu ambiente com criatividade.",
+        preco: "A definir",
+        imagem: "imagens/decoracao.jpg"
+      },
+      {
+        nome: "Peça personalizada",
+        categoria: "Personalizados",
+        descricao: "Um projeto feito conforme sua ideia.",
+        preco: "Sob consulta",
+        imagem: "imagens/personalizado.jpg"
+      }
+    ];
 
-    <section class="hero" id="inicio">
+    // ==========================================
+    // FUNCIONAMENTO DO CATÁLOGO
+    // ==========================================
 
-        <div class="hero-content">
+    let categoriaAtual = "Todos";
 
-            <h1>
-                🔑 Chaveiro Siderlândia
-            </h1>
+    const productsContainer = document.getElementById("products");
+    const filtersContainer = document.getElementById("filters");
+    const searchInput = document.getElementById("search");
+    const emptyMessage = document.getElementById("empty");
 
-            <h2>
-                Segurança, confiança e qualidade em Volta Redonda
-            </h2>
+    function criarFiltros() {
+      const categorias = [
+        "Todos",
+        ...new Set(produtos.map(p => p.categoria))
+      ];
 
-            <div style="
-    display: inline-block;
-    margin: 10px 0 20px;
-    padding: 8px 16px;
-    border: 1px solid #d4af37;
-    border-radius: 30px;
-    color: #d4af37;
-    font-weight: bold;
-">
-    🔑 Atendimento emergencial 24 horas
-</div>
+      filtersContainer.innerHTML = categorias.map(categoria => `
+        <button
+          class="filter-btn ${categoria === categoriaAtual ? "active" : ""}"
+          onclick="selecionarCategoria('${categoria.replace(/'/g, "\\'")}')"
+        >
+          ${categoria}
+        </button>
+      `).join("");
+    }
 
-            <p>
-                Cópias e confecção de chaves, abertura de portas e
-                automóveis, instalação de fechaduras, troca de cilindros
-                e muito mais.
-            </p>
+    function selecionarCategoria(categoria) {
+      categoriaAtual = categoria;
+      criarFiltros();
+      mostrarProdutos();
+    }
 
-            <div class="botoes">
+    function mostrarProdutos() {
+      const pesquisa = searchInput.value.toLowerCase();
 
-                <a
-                    href="https://wa.me/5524981829765"
-                    class="botao botao-dourado"
-                    target="_blank">
-                    📱 Falar pelo WhatsApp
-                </a>
+      const filtrados = produtos.filter(produto => {
+        const combinaCategoria =
+          categoriaAtual === "Todos" ||
+          produto.categoria === categoriaAtual;
 
-                <a
-                    href="#servicos"
-                    class="botao botao-outline">
-                    Ver nossos serviços
-                </a>
+        const combinaPesquisa =
+          produto.nome.toLowerCase().includes(pesquisa) ||
+          produto.descricao.toLowerCase().includes(pesquisa) ||
+          produto.categoria.toLowerCase().includes(pesquisa);
 
+        return combinaCategoria && combinaPesquisa;
+      });
+
+      productsContainer.innerHTML = filtrados.map((produto, index) => {
+        const mensagem = encodeURIComponent(
+          `Olá! Tenho interesse no produto: ${produto.nome}.`
+        );
+
+        return `
+          <article class="product">
+            <img
+              class="product-image"
+              src="${produto.imagem}"
+              alt="${produto.nome}"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+            >
+            <div class="image-placeholder">3D</div>
+
+            <div class="product-info">
+              <span class="category-label">${produto.categoria}</span>
+              <h3>${produto.nome}</h3>
+              <p class="product-description">${produto.descricao}</p>
+              <div class="price">${produto.preco}</div>
+              <a
+                class="button"
+                href="https://wa.me/${whatsapp}?text=${mensagem}"
+                target="_blank"
+              >
+                CONSULTAR / PEDIR
+              </a>
             </div>
+          </article>
+        `;
+      }).join("");
 
-        </div>
+      emptyMessage.style.display = filtrados.length ? "none" : "block";
+    }
 
-    </section>
+    searchInput.addEventListener("input", mostrarProdutos);
 
+    document.getElementById("main-whatsapp").href =
+      `https://wa.me/${whatsapp}`;
 
-    <!-- =========================
-         SERVIÇOS
-    ========================= -->
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
 
-    <section id="servicos">
-
-        <div class="container">
-
-            <div class="titulo-secao">
-
-                <h2>
-                    Nossos Serviços
-                </h2>
-
-                <p>
-                    Soluções para chaves, fechaduras e afiações.
-                </p>
-
-            </div>
-
-
-            <div class="servicos-grid">
-
-
-                <div class="servico">
-
-                    <div class="servico-icon">
-                        🔑
-                    </div>
-
-                    <h3>
-                        Cópias e Confecção de Chaves
-                    </h3>
-
-                    <p>
-                        Cópias de chaves residenciais, comerciais,
-                        cadeados e automóveis sem chip.
-                    </p>
-
-                </div>
-
-
-                <div class="servico">
-
-                    <div class="servico-icon">
-                        🚪
-                    </div>
-
-                    <h3>
-                        Abertura de Portas e Portões
-                    </h3>
-
-                    <p>
-                        Abertura de portas, portões e fechaduras
-                        com atendimento profissional.
-                    </p>
-
-                </div>
-
-
-                <div class="servico">
-
-                    <div class="servico-icon">
-                        🚗
-                    </div>
-
-                    <h3>
-                        Abertura de Automóveis
-                    </h3>
-
-                    <p>
-                        Serviços de abertura para automóveis,
-                        incluindo veículos sem chave com chip.
-                    </p>
-
-                </div>
-
-
-                <div class="servico">
-
-                    <div class="servico-icon">
-                        🔒
-                    </div>
-
-                    <h3>
-                        Fechaduras e Cilindros
-                    </h3>
-
-                    <p>
-                        Instalação de fechaduras, troca de cilindros
-                        e manutenção de fechaduras em geral.
-                    </p>
-
-                </div>
-
-
-                <div class="servico">
-
-                    <div class="servico-icon">
-                        ✂️
-                    </div>
-
-                    <h3>
-                        Afiação
-                    </h3>
-
-                    <p>
-                        Afiação de alicates de cutícula,
-                        tesouras e outros instrumentos.
-                    </p>
-
-                </div>
-
-
-                <div class="servico">
-
-                    <div class="servico-icon">
-                        🛠️
-                    </div>
-
-                    <h3>
-                        Serviços de Chaveiro
-                    </h3>
-
-                    <p>
-                        Confecção de chaves e diversos serviços
-                        relacionados a fechaduras e segurança.
-                    </p>
-
-                </div>
-
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         SOBRE
-    ========================= -->
-
-    <section id="sobre">
-
-        <div class="container">
-
-            <div class="sobre">
-
-
-                <div class="sobre-texto">
-
-                    <h2>
-                        Chaveiro Siderlândia
-                    </h2>
-
-                    <div style="
-    display: inline-block;
-    margin-bottom: 18px;
-    padding: 6px 14px;
-    border: 1px solid #d4af37;
-    border-radius: 20px;
-    color: #d4af37;
-    font-size: 14px;
-    font-weight: bold;
-">
-    🔑 Desde 2024
-</div>
-                    <p>
-                        Atendimento em Siderlândia, Volta Redonda -
-                        RJ, oferecendo serviços de chaveiro para
-                        residências, comércios, cadeados e automóveis.
-                    </p>
-
-                    <p>
-                        Trabalhamos com cópias e confecção de chaves,
-                        abertura de portas e veículos, instalação de
-                        fechaduras, troca de cilindros e afiação.
-                    </p>
-
-                    <div class="destaque">
-
-                        <p>
-                            <strong>
-                                Precisou de um chaveiro?
-                            </strong>
-                        </p>
-
-                        <p>
-                            Entre em contato conosco pelo WhatsApp.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <div>
-
-                    <!-- FOTO DO COMÉRCIO -->
-
-<img
-    src="imagens/perfilwhats.jfif"
-    alt="Chaveiro Siderlândia"
-    style="
-        width: 60%;
-        height: 320px;
-        object-fit: cover;
-        border-radius: 10px;
-        border: 1px solid #333;
-        display: block;
-    "
->
-
-                </div>
-
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         CONTATO
-    ========================= -->
-
-    <section id="contato">
-
-        <div class="container">
-
-            <div class="titulo-secao">
-
-                <h2>
-                    Entre em Contato
-                </h2>
-
-                <p>
-                    Estamos em Siderlândia, Volta Redonda - RJ.
-                </p>
-
-            </div>
-
-
-            <div class="contato-grid">
-
-
-                <div class="contato-box">
-
-                    <h3>
-                        📍 Endereço
-                    </h3>
-
-                    <p>
-                        Avenida Presidente Kennedy, 6171
-                    </p>
-
-                    <p>
-                        Siderlândia - Volta Redonda - RJ
-                    </p>
-
-                    <br>
-
-                    <a
-                        href="https://www.google.com/maps/search/?api=1&query=Avenida+Presidente+Kennedy+6171+Siderlândia+Volta+Redonda+RJ"
-                        target="_blank"
-                        class="botao botao-outline">
-
-                        📍 Abrir no Google Maps
-
-                    </a>
-
-                </div>
-
-
-                <div class="contato-box">
-
-                    <h3>
-                        📱 WhatsApp
-                    </h3>
-
-                    <p>
-                        (24) 98182-9765
-                    </p>
-
-                    <br>
-
-                    <a
-                        href="https://wa.me/5524981829765"
-                        target="_blank"
-                        class="botao botao-dourado">
-
-                        Falar pelo WhatsApp
-
-                    </a>
-
-                </div>
-
-
-                <div class="contato-box">
-
-                    <h3>
-                        🕐 Horário de Funcionamento
-                    </h3>
-
-                    <p>
-                        <strong>
-                            Segunda a sexta:
-                        </strong>
-                    </p>
-
-                    <p>
-                        08:30 às 11:30
-                    </p>
-
-                    <p>
-                        13:30 às 17:00
-                    </p>
-
-                    <br>
-
-                    <p>
-                        <strong>
-                            Sábado:
-                        </strong>
-                    </p>
-
-                    <p>
-                        08:30 às 12:00
-                    </p>
-
-                    <br>
-
-                    <p>
-                        <strong>
-                            Domingo:
-                        </strong>
-                    </p>
-
-                    <p>
-                        Fechado
-                    </p>
-
-                </div>
-
-
-                <div class="contato-box">
-
-                    <h3>
-                        📸 Instagram
-                    </h3>
-
-                    <p>
-                        Acompanhe nosso trabalho e confira
-                        nossas novidades.
-                    </p>
-
-                    <br>
-
-                    <a
-                        href="https://www.instagram.com/chaveiro_siderlandia/"
-                        target="_blank"
-                        class="botao botao-outline">
-
-                        Ver Instagram
-
-                    </a>
-
-                </div>
-
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         RODAPÉ
-    ========================= -->
-
-    <footer>
-
-        <p>
-            © 2026
-            <strong>
-                Chaveiro Siderlândia
-            </strong>
-            — Volta Redonda - RJ
-        </p>
-
-        <p style="margin-top: 8px;">
-            Serviços de chaveiro, chaves, fechaduras e afiações.
-        </p>
-
-    </footer>
-
+    criarFiltros();
+    mostrarProdutos();
+  </script>
 
 </body>
-
 </html>
