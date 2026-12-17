@@ -1,306 +1,406 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LSN Impressão 3D | Catálogo</title>
-<meta name="description" content="Produtos impressos em 3D, decoração, personagens, utilidades e personalizados.">
-<meta name="theme-color" content="#101010">
-<link rel="canonical" href="https://lsn3d.github.io/">
+<title>LSN Impressão 3D</title>
 
 <style>
 :root {
-  --bg:#101010;
-  --card:#1c1c1c;
-  --orange:#ff7518;
-  --text:#f5f5f5;
-  --muted:#aaa;
+    --orange: #ff7a00;
+    --background: #111111;
+    --card: #1c1c1c;
+    --text: #ffffff;
+    --muted: #bbbbbb;
 }
 
-* {box-sizing:border-box;margin:0;padding:0}
-html {scroll-behavior:smooth}
-body {
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  line-height:1.6;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
-a {color:inherit;text-decoration:none}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.5;
+}
 
 header {
-  background:#151515;
-  border-bottom:1px solid #303030;
-  padding:18px 6%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:15px;
+    background: #080808;
+    padding: 25px 20px;
+    text-align: center;
+    border-bottom: 2px solid var(--orange);
 }
-.logo {font-size:25px;font-weight:900;letter-spacing:1px}
-.logo span {color:var(--orange)}
-nav {display:flex;gap:22px;flex-wrap:wrap}
-nav a {color:#ddd;font-size:14px}
-nav a:hover {color:var(--orange)}
+
+.logo {
+    color: var(--orange);
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+header p {
+    color: var(--muted);
+    margin-top: 5px;
+}
 
 .hero {
-  min-height:320px;
-  padding:65px 20px;
-  text-align:center;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  background:radial-gradient(ellipse at center,#38200f,#17120e 45%,#101010 78%);
+    padding: 65px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #202020, #101010);
 }
-.hero h1 {font-size:clamp(32px,6vw,52px);line-height:1.15;margin-bottom:18px}
-.hero h1 span {color:var(--orange)}
-.hero p {color:#ccc;max-width:600px;margin-bottom:25px}
 
-.button {
-  display:inline-block;
-  background:var(--orange);
-  color:#111;
-  padding:12px 22px;
-  border-radius:7px;
-  font-weight:bold;
-  transition:.2s;
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 12px;
 }
-.button:hover {background:#ff934b;transform:translateY(-2px)}
 
-.section {padding:50px 6%;max-width:1400px;margin:auto}
-.section-title {text-align:center;font-size:29px;margin-bottom:8px}
-.section-subtitle {text-align:center;color:var(--muted);margin-bottom:30px}
+.hero h1 span {
+    color: var(--orange);
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 650px;
+    margin: auto;
+    font-size: 17px;
+}
+
+section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 45px 20px;
+}
+
+.section-title {
+    font-size: 28px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.section-title span {
+    color: var(--orange);
+}
 
 /* CATEGORIAS */
 
 .categories {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
-  gap:18px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 18px;
 }
 
 .category-card {
-  position:relative;
-  height:260px;
-  border-radius:12px;
-  overflow:hidden;
-  cursor:pointer;
-  border:1px solid #333;
-  background:#242424;
-  transition:.25s;
+    background: var(--card);
+    border: 1px solid #333;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: 0.2s;
+    text-align: center;
 }
 
 .category-card:hover {
-  transform:translateY(-5px);
-  border-color:var(--orange);
+    transform: translateY(-5px);
+    border-color: var(--orange);
 }
 
 .category-card img {
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  display:block;
-  transition:.3s;
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    padding: 10px;
+    background: #171717;
 }
 
-.category-card:hover img {transform:scale(1.06)}
-
-.category-placeholder {
-  display:none;
-  width:100%;
-  height:100%;
-  align-items:center;
-  justify-content:center;
-  color:var(--orange);
-  font-size:40px;
-  font-weight:bold;
-  background:linear-gradient(135deg,#303030,#151515);
+.category-card h3 {
+    padding: 12px 8px;
+    font-size: 16px;
 }
 
-.category-overlay {
-  position:absolute;
-  inset:0;
-  display:flex;
-  align-items:flex-end;
-  padding:18px;
-  background:linear-gradient(transparent 20%,rgba(0,0,0,.88));
-}
+/* CATALOGO */
 
-.category-overlay h3 {
-  font-size:19px;
-  line-height:1.25;
-  text-shadow:0 2px 5px #000;
+.catalog-header {
+    text-align: center;
+    margin-bottom: 25px;
 }
-
-/* FILTROS DO CATÁLOGO */
 
 .filters {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-  gap:9px;
-  max-width:950px;
-  margin:0 auto 25px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
 }
 
 .filter-btn {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  min-height:43px;
-  padding:9px 13px;
-  background:#1c1c1c;
-  border:1px solid #383838;
-  border-radius:7px;
-  color:#ddd;
-  cursor:pointer;
-  font-size:13px;
-  font-weight:bold;
-  text-align:left;
-  transition:.2s;
+    background: #252525;
+    border: 1px solid #444;
+    color: white;
+    padding: 10px 17px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
 }
 
-.filter-btn::after {
-  content:"";
-  flex-shrink:0;
-  width:13px;
-  height:13px;
-  border:2px solid #777;
-  border-radius:50%;
-  background:transparent;
-  transition:.2s;
-}
-
-.filter-btn:hover {
-  border-color:var(--orange);
-}
-
+.filter-btn:hover,
 .filter-btn.active {
-  background:#281b13;
-  border-color:var(--orange);
-  color:#ff984e;
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #111;
 }
 
-.filter-btn.active::after {
-  border-color:var(--orange);
-  background:var(--orange);
-  box-shadow:inset 0 0 0 3px #281b13;
+.filter-btn.active::before {
+    content: "● ";
+    font-size: 10px;
 }
 
-.search {
-  display:block;
-  width:100%;
-  max-width:420px;
-  margin:0 auto 28px;
-  padding:13px 16px;
-  border:1px solid #444;
-  border-radius:8px;
-  background:#1c1c1c;
-  color:white;
-  font-size:15px;
+.search-box {
+    width: 100%;
+    max-width: 450px;
+    display: block;
+    margin: 0 auto 30px;
+    padding: 13px 16px;
+    border-radius: 8px;
+    border: 1px solid #444;
+    background: #202020;
+    color: white;
+    font-size: 15px;
+    outline: none;
 }
+
+.search-box:focus {
+    border-color: var(--orange);
+}
+
+/* AGRUPAMENTO DOS PRODUTOS */
 
 .products {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
 }
 
-.product {
-  background:var(--card);
-  border:1px solid #303030;
-  border-radius:12px;
-  overflow:hidden;
-  transition:.2s;
-}
-.product:hover {transform:translateY(-4px);border-color:var(--orange)}
-
-.product-image {
-  width:100%;
-  height:280px;
-  object-fit:contain;
-  display:block;
-  background:#222;
-  padding:8px;
+.product-group {
+    grid-column: 1 / -1;
+    margin-bottom: 22px;
 }
 
-.image-placeholder {
-  height:220px;
-  display:none;
-  place-items:center;
-  background:linear-gradient(135deg,#292929,#171717);
-  color:var(--orange);
-  font-size:40px;
+.product-group-title {
+    font-size: 22px;
+    color: var(--orange);
+    border-bottom: 1px solid #383838;
+    padding-bottom: 9px;
+    margin-bottom: 16px;
 }
 
-.product-info {padding:16px}
-.category-label {
-  color:var(--orange);
-  font-size:12px;
-  text-transform:uppercase;
-  font-weight:bold;
+.product-group-products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
 }
-.product h3 {font-size:18px;margin:5px 0}
-.product-description {color:var(--muted);font-size:13px;min-height:40px;margin-bottom:10px}
-.price {font-size:20px;font-weight:bold;margin-bottom:13px}
-.product .button {display:block;text-align:center;padding:10px}
 
-.empty {display:none;text-align:center;color:var(--muted);padding:30px}
+/* CARDS DOS PRODUTOS */
+
+.product-card {
+    background: var(--card);
+    border: 1px solid #333;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--orange);
+}
+
+.product-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+    background: #171717;
+    padding: 8px;
+}
+
+.product-info {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.product-info h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.product-category {
+    color: var(--orange);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.product-description {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 15px;
+    flex: 1;
+}
+
+.product-price {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--orange);
+    margin-bottom: 15px;
+}
+
+.whatsapp-btn {
+    display: block;
+    text-align: center;
+    background: #25d366;
+    color: #111;
+    padding: 11px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.whatsapp-btn:hover {
+    background: #1ebe5d;
+}
+
+.empty-message {
+    display: none;
+    text-align: center;
+    color: var(--muted);
+    padding: 30px;
+    grid-column: 1 / -1;
+}
+
+/* SOBRE E CONTATO */
 
 .about {
-  background:#181818;
-  text-align:center;
-  padding:55px 20px;
+    text-align: center;
+    background: #191919;
+    border-radius: 12px;
 }
-.about p {color:#bbb;max-width:650px;margin:12px auto 0}
 
-.contact {text-align:center;padding:55px 20px}
-.contact p {color:var(--muted);margin:10px 0 22px}
+.about p {
+    color: var(--muted);
+    max-width: 750px;
+    margin: auto;
+}
+
+.contact {
+    text-align: center;
+}
+
+.contact p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.contact-btn {
+    display: inline-block;
+    background: var(--orange);
+    color: #111;
+    padding: 13px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
 
 footer {
-  background:#080808;
-  border-top:1px solid #292929;
-  text-align:center;
-  padding:22px;
-  color:#888;
-  font-size:13px;
+    background: #080808;
+    border-top: 1px solid #333;
+    text-align: center;
+    padding: 22px;
+    color: #888;
+    font-size: 13px;
 }
 
-@media(max-width:600px) {
-  header {justify-content:center;text-align:center}
-  nav {justify-content:center;gap:15px}
-  .hero {min-height:280px;padding:50px 20px}
-  .section {padding:38px 5%}
-  .categories {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .category-card {height:210px}
-  .category-overlay {padding:12px}
-  .category-overlay h3 {font-size:15px}
+/* CELULAR */
 
-  .filters {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:7px;
-  }
+@media (max-width: 600px) {
+    .hero {
+        padding: 45px 18px;
+    }
 
-  .filter-btn {
-    min-height:40px;
-    padding:8px 9px;
-    font-size:12px;
-  }
+    .hero h1 {
+        font-size: 28px;
+    }
 
-  .filter-btn::after {
-    width:12px;
-    height:12px;
-  }
+    section {
+        padding: 35px 14px;
+    }
 
-  .products {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .product-image,.image-placeholder {height:210px}
-  .product-info {padding:11px}
-  .product h3 {font-size:15px}
-  .product-description {font-size:12px}
-  .price {font-size:17px}
-  .product .button {font-size:12px;padding:9px 4px}
+    .categories {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .category-card img {
+        height: 145px;
+    }
+
+    .category-card h3 {
+        font-size: 14px;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .product-group-products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .product-group-title {
+        font-size: 19px;
+    }
+
+    .product-card img {
+        height: 210px;
+    }
+
+    .product-info {
+        padding: 10px;
+    }
+
+    .product-info h3 {
+        font-size: 15px;
+    }
+
+    .product-description {
+        font-size: 12px;
+    }
+
+    .product-price {
+        font-size: 17px;
+    }
+
+    .whatsapp-btn {
+        font-size: 12px;
+        padding: 9px 5px;
+    }
+
+    .filter-btn {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
 }
 </style>
 </head>
@@ -308,348 +408,440 @@ footer {
 <body>
 
 <header>
-  <a href="#" class="logo">LSN <span>3D</span></a>
-  <nav>
-    <a href="#inicio">Início</a>
-    <a href="#categorias">Categorias</a>
-    <a href="#catalogo">Produtos</a>
-    <a href="#contato">Contato</a>
-  </nav>
+    <div class="logo">LSN IMPRESSÃO 3D</div>
+    <p>Criatividade, tecnologia e impressão 3D</p>
 </header>
 
-<section class="hero" id="inicio">
-  <h1>Ideias que ganham<br><span>forma em 3D</span></h1>
-  <p>Personagens, decoração, utilidades e criações personalizadas. Explore nosso catálogo!</p>
-  <a href="#categorias" class="button">EXPLORAR CATEGORIAS</a>
+<div class="hero">
+    <h1>Ideias que ganham forma <span>em 3D</span></h1>
+    <p>Peças personalizadas, personagens, decoração e muito mais. Encontre seu próximo projeto!</p>
+</div>
+
+<section>
+    <h2 class="section-title">Nossas <span>categorias</span></h2>
+    <div class="categories" id="categories"></div>
 </section>
 
-<section class="section" id="categorias">
-  <h2 class="section-title">Explore nossas categorias</h2>
-  <p class="section-subtitle">Escolha o que você está procurando</p>
-  <div class="categories" id="categories"></div>
+<section id="catalogo">
+    <div class="catalog-header">
+        <h2 class="section-title">Nosso <span>catálogo</span></h2>
+        <p style="color:#aaa;">Confira nossos produtos disponíveis</p>
+    </div>
+
+    <div class="filters" id="filters"></div>
+
+    <input
+        type="text"
+        id="search"
+        class="search-box"
+        placeholder="Buscar produto..."
+    >
+
+    <div class="products" id="products"></div>
+
+    <div class="empty-message" id="empty">
+        Nenhum produto encontrado.
+    </div>
 </section>
 
-<section class="section" id="catalogo">
-  <h2 class="section-title">Todos os produtos</h2>
-  <p class="section-subtitle">Pesquise ou filtre os produtos disponíveis</p>
-
-  <div class="filters" id="filters"></div>
-
-  <input class="search" type="search" id="search" placeholder="Pesquisar produto...">
-
-  <div class="products" id="products"></div>
-  <p class="empty" id="empty">Nenhum produto encontrado.</p>
+<section>
+    <div class="about">
+        <h2 class="section-title">Sobre a <span>LSN</span></h2>
+        <p>
+            Trabalhamos com impressão 3D, criando peças criativas,
+            personalizadas e cheias de detalhes. Nosso objetivo é
+            transformar ideias em objetos reais!
+        </p>
+    </div>
 </section>
 
-<section class="about" id="sobre">
-  <h2 class="section-title">Sobre a LSN 3D</h2>
-  <p>
-    Transformamos ideias em peças impressas em 3D.
-    Trabalhamos com produtos criativos, utilidades, decoração
-    e projetos personalizados.
-  </p>
-</section>
-
-<section class="contact" id="contato">
-  <h2 class="section-title">Gostou de algum produto?</h2>
-  <p>Entre em contato pelo WhatsApp para consultar disponibilidade e fazer seu pedido.</p>
-  <a class="button" id="main-whatsapp" href="#" target="_blank">FALAR PELO WHATSAPP</a>
+<section class="contact">
+    <h2 class="section-title">Entre em <span>contato</span></h2>
+    <p>Gostou de algum produto ou quer criar algo personalizado?</p>
+    <a
+        class="contact-btn"
+        href="https://wa.me/5524981829765"
+        target="_blank"
+    >
+        Fale conosco pelo WhatsApp
+    </a>
 </section>
 
 <footer>
-  © <span id="year"></span> LSN Impressão 3D. Todos os direitos reservados.
+    © 2026 LSN Impressão 3D - Todos os direitos reservados.
 </footer>
 
 <script>
 const whatsapp = "5524981829765";
 
 const categorias = [
-  {nome:"Personagens e figuras",imagem:"imagens/figures/kratos34cm.png"},
-  {nome:"Decoração",imagem:"imagens/decorações/decoração.jpeg"},
-  {nome:"Chaveiros",imagem:"imagens/chaveiros/chaveiro.png"},
-  {nome:"Suportes e utilidades",imagem:"imagens/suportes/suporte.png"},
-  {nome:"Sensoriais e Fidget",imagem:"imagens/fidget/fidget.png"},
-  {nome:"Personalizados",imagem:"imagens/personalizados/personalizado.png"}
+    {
+        nome: "Personagens e figuras",
+        imagem: "imagens/figures/kratos34cm.png"
+    },
+    {
+        nome: "Decoração",
+        imagem: "imagens/decorações/decoração.jpeg"
+    },
+    {
+        nome: "Chaveiros",
+        imagem: "imagens/chaveiros/chaveiro.png"
+    },
+    {
+        nome: "Suportes e utilidades",
+        imagem: "imagens/suportes/suporte.png"
+    },
+    {
+        nome: "Sensoriais e Fidget",
+        imagem: "imagens/fidget/fidget.png"
+    },
+    {
+        nome: "Personalizados",
+        imagem: "imagens/personalizados/personalizado.png"
+    }
 ];
 
 const produtos = [
-  {
-    nome:"kratos 34cm",
-    categoria:"Personagens e figuras",
-    descricao:"Figura impressa em 3D pintada 100% a mão.",
-    preco:"R$400,00",
-    imagem:"imagens/figures/kratos34cm.png"
-  },
-  {
-    nome:"Lucia Caminos 45cm GTA 6",
-    categoria:"Personagens e figuras",
-    descricao:"Figura impressa em 3D com 45cm de altura.",
-    preco:"R$100,00",
-    imagem:"imagens/figures/lucia45cmgta6.png"
-  },
-  {
-    nome:"Vegeta 32cm",
-    categoria:"Personagens e figuras",
-    descricao:"Figura impressa em 3D, personagem com 30cm +2cm de base, é possível escolher a cor do cabelo como preto ou amarelo.",
-    preco:"R$70,00",
-    imagem:"imagens/figures/vegeta32cm.png"
-  },
-  {
-    nome:"Hulk Vermelho 24cm",
-    categoria:"Personagens e figuras",
-    descricao:"Figura impressa em 3D, personagem com 24cm.",
-    preco:"R$50,00",
-    imagem:"imagens/figures/hulkvermelho.png"
-  },
-  {
-    nome:"Naruto Raposa de 4 caudas 15cm",
-    categoria:"Personagens e figuras",
-    descricao:"Figura impressa em 3D, personagem com 15cm de altura.",
-    preco:"R$45,00",
-    imagem:"imagens/figures/narutoraposa4caudas.png"
-  },
-  {
-    nome:"Mini Jesus com coração",
-    categoria:"Personagens e figuras",
-    descricao:"Figura impressa em 3D, mini Jesus com coração.",
-    preco:"R$13,00",
-    imagem:"imagens/figures/minijesus.png"
-  },
-  {
-    nome:"Mini Jesus para monitor",
-    categoria:"Personagens e figuras",
-    descricao:"Figura impressa em 3D, mini Jesus para monitor.",
-    preco:"R$12,00",
-    imagem:"imagens/figures/minijesusmonitor.png"
-  },
-  {
-    nome:"Jesus Grandão com coração",
-    categoria:"Personagens e figuras",
-    descricao:"Figura impressa em 3D com aproximadamente 17cm de altura.",
-    preco:"R$60,00",
-    imagem:"imagens/figures/jesusgrandao.png"
-  },
-  {
-    nome:"Homem Aranha traje de ferro",
-    categoria:"Personagens e figuras",
-    descricao:"Figura impressa em 3D.",
-    preco:"R$60,00",
-    imagem:"imagens/figures/homemaranha6pernas.png"
-  },
-  {
-    nome:"Máscara Oni tamanho real",
-    categoria:"Personagens e figuras",
-    descricao:"Figura impressa em 3D, máscara Oni em tamanho real, podendo usar como parte da fantasia.",
-    preco:"R$56,00",
-    imagem:"imagens/figures/máscaraoni.png"
-  },
-  {
-    nome:"Papai Noel Hipster 10cm",
-    categoria:"Personagens e figuras",
-    descricao:"Figura impressa em 3D, papai noel com 10cm (podendo ser feito com até 18cm) de altura com somente 1 cor, é uma figura para ser pintado a mão, consultar valor para ser entregue pintado!",
-    preco:"R$20,00",
-    imagem:"imagens/figures/papainoelhipster.png"
-  },
-  {
-    nome:"Pikachu Venomizado 16cm",
-    categoria:"Personagens e figuras",
-    descricao:"Figura impressa em 3D, pikachu venomizado com 16cm de altura.",
-    preco:"R$45,00",
-    imagem:"imagens/figures/pikachuvenomizado.png"
-  },
-  {
-    nome:"Porta chaves mini Jesus",
-    categoria:"Suportes e utilidades",
-    descricao:"Peça prática para o dia a dia. NÃO ACOMPANHA O MINI JESUS!",
-    preco:"R$20,00",
-    imagem:"imagens/suportes/portachaveminijesus.png"
-  },
-  {
-    nome:"Chaveiro letras floridas",
-    categoria:"Chaveiros",
-    descricao:"Chaveiro com todas as letras do alfabeto, as letras são grandes.",
-    preco:"R$6,00",
-    imagem:"imagens/chaveiros/letraflorida.png"
-  },
-  {
-    nome:"Chaveiro estrela fidget",
-    categoria:"Chaveiros",
-    descricao:"Chaveiro estrela fidget, sensorial e fidget, pode escolher a cor.",
-    preco:"R$5,00",
-    imagem:"imagens/chaveiros/chaveiroestrelafidget.png"
-  },
-  {
-    nome:"Chaveiro coruja",
-    categoria:"Chaveiros",
-    descricao:"Chaveiro coruja.",
-    preco:"R$10,00",
-    imagem:"imagens/chaveiros/chaveirocoruja.png"
-  },
-  {
-    nome:"Plaquinha topo de bolo personalizado",
-    categoria:"Personalizados",
-    descricao:"Decore seu ambiente com criatividade, plaquinha topo de bolo personalizado.",
-    preco:"A partir de R$15,00",
-    imagem:"imagens/personalizados/plaquinhabolo.png"
-  },
-  {
-    nome:"Mão de Tarô",
-    categoria:"Decoração",
-    descricao:"Mão de Tarô.",
-    preco:"R$22,00",
-    imagem:"imagens/decorações/maodetaro.png"
-  },
-  {
-    nome:"Vaso Floral Pavão",
-    categoria:"Decoração",
-    descricao:"Vaso com 15cm de altura por 7cm de diâmetro.",
-    preco:"R$32,00",
-    imagem:"imagens/decorações/vasofloralpavão.png"
-  },
-  {
-    nome:"Balanço para mini Jesus",
-    categoria:"Decoração",
-    descricao:"balanço para mini jesus, NÃO ACOMPANHA O MINI JESUS!",
-    preco:"R$10,00",
-    imagem:"imagens/decorações/balançominijesus.png"
-  },
-  {
-    nome:"Capelinha para Mini Jesus",
-    categoria:"Decoração",
-    descricao:"Capelinha no modelo Kit Card, um cartão para montar com várias peças, o valor abaixo é para o cliente montar. NÃO ACOMPANHA O MINI JESUS!",
-    preco:"R$24,00",
-    imagem:"imagens/decorações/igrejajesus.png"
-  },
-  {
-    nome:"Chaveiro personalizado com seu nome",
-    categoria:"Personalizados",
-    descricao:"Um projeto feito conforme sua ideia, chaveiro personalizado com seu nome, podendo escolher as cores!.",
-    preco:"R$10,00",
-    imagem:"imagens/personalizados/personalizado.png"
-  },
-  {
-    nome:"Chaveiro brigadeiro abridor de latas",
-    categoria:"Personalizados",
-    descricao:"Um projeto feito conforme sua ideia, chaveiro personalizado com escrita pequena de sua escolha, podendo escolher as cores (a escrita será a mesma cor da base). o valor abaixo é sem a escrita!",
-    preco:"A partir de R$2,50",
-    imagem:"imagens/personalizados/brigadeiroabridor.png"
-  },
-  {
-    nome:"Estrela grande sensorial e fidget",
-    categoria:"Sensoriais e Fidget",
-    descricao:"estrela grande sensorial e fidget com 17cm de diâmetro (bem grande)",
-    preco:"R$32,00",
-    imagem:"imagens/fidget/estrelagrandefidget.png"
-  }
+    {
+        nome: "kratos 34cm",
+        categoria: "Personagens e figuras",
+        descricao: "Figura impressa em 3D pintada 100% a mão.",
+        preco: "R$400,00",
+        imagem: "imagens/figures/kratos34cm.png"
+    },
+    {
+        nome: "Lucia Caminos 45cm GTA 6",
+        categoria: "Personagens e figuras",
+        descricao: "Figura impressa em 3D com 45cm de altura.",
+        preco: "R$100,00",
+        imagem: "imagens/figures/lucia45cmgta6.png"
+    },
+    {
+        nome: "Vegeta 32cm",
+        categoria: "Personagens e figuras",
+        descricao: "Figura impressa em 3D, personagem com 30cm +2cm de base, é possível escolher a cor do cabelo como preto ou amarelo.",
+        preco: "R$70,00",
+        imagem: "imagens/figures/vegeta32cm.png"
+    },
+    {
+        nome: "Hulk Vermelho 24cm",
+        categoria: "Personagens e figuras",
+        descricao: "Figura impressa em 3D, personagem com 24cm.",
+        preco: "R$50,00",
+        imagem: "imagens/figures/hulkvermelho.png"
+    },
+    {
+        nome: "Naruto Raposa de 4 caudas 15cm",
+        categoria: "Personagens e figuras",
+        descricao: "Figura impressa em 3D, personagem com 15cm de altura.",
+        preco: "R$45,00",
+        imagem: "imagens/figures/narutoraposa4caudas.png"
+    },
+    {
+        nome: "Mini Jesus com coração",
+        categoria: "Personagens e figuras",
+        descricao: "Figura impressa em 3D, mini Jesus com coração.",
+        preco: "R$13,00",
+        imagem: "imagens/figures/minijesus.png"
+    },
+    {
+        nome: "Mini Jesus para monitor",
+        categoria: "Personagens e figuras",
+        descricao: "Figura impressa em 3D, mini Jesus para monitor.",
+        preco: "R$12,00",
+        imagem: "imagens/figures/minijesusmonitor.png"
+    },
+    {
+        nome: "Jesus Grandão com coração",
+        categoria: "Personagens e figuras",
+        descricao: "Figura impressa em 3D com aproximadamente 17cm de altura.",
+        preco: "R$60,00",
+        imagem: "imagens/figures/jesusgrandao.png"
+    },
+    {
+        nome: "Homem Aranha traje de ferro",
+        categoria: "Personagens e figuras",
+        descricao: "Figura impressa em 3D.",
+        preco: "R$60,00",
+        imagem: "imagens/figures/homemaranha6pernas.png"
+    },
+    {
+        nome: "Máscara Oni tamanho real",
+        categoria: "Personagens e figuras",
+        descricao: "Figura impressa em 3D, máscara Oni em tamanho real, podendo usar como parte da fantasia.",
+        preco: "R$56,00",
+        imagem: "imagens/figures/máscaraoni.png"
+    },
+    {
+        nome: "Papai Noel Hipster 10cm",
+        categoria: "Personagens e figuras",
+        descricao: "Figura impressa em 3D, papai noel com 10cm (podendo ser feito com até 18cm) de altura com somente 1 cor, é uma figura para ser pintado a mão, consultar valor para ser entregue pintado!",
+        preco: "R$20,00",
+        imagem: "imagens/figures/papainoelhipster.png"
+    },
+    {
+        nome: "Pikachu Venomizado 16cm",
+        categoria: "Personagens e figuras",
+        descricao: "Figura impressa em 3D, pikachu venomizado com 16cm de altura.",
+        preco: "R$45,00",
+        imagem: "imagens/figures/pikachuvenomizado.png"
+    },
+    {
+        nome: "Porta chaves mini Jesus",
+        categoria: "Suportes e utilidades",
+        descricao: "Peça prática para o dia a dia. NÃO ACOMPANHA O MINI JESUS!",
+        preco: "R$20,00",
+        imagem: "imagens/suportes/portachaveminijesus.png"
+    },
+    {
+        nome: "Chaveiro letras floridas",
+        categoria: "Chaveiros",
+        descricao: "Chaveiro com todas as letras do alfabeto, as letras são grandes.",
+        preco: "R$6,00",
+        imagem: "imagens/chaveiros/letraflorida.png"
+    },
+    {
+        nome: "Chaveiro estrela fidget",
+        categoria: "Chaveiros",
+        descricao: "Chaveiro estrela fidget, sensorial e fidget, pode escolher a cor.",
+        preco: "R$5,00",
+        imagem: "imagens/chaveiros/chaveiroestrelafidget.png"
+    },
+    {
+        nome: "Chaveiro coruja",
+        categoria: "Chaveiros",
+        descricao: "Chaveiro coruja.",
+        preco: "R$10,00",
+        imagem: "imagens/chaveiros/chaveirocoruja.png"
+    },
+    {
+        nome: "Plaquinha topo de bolo personalizado",
+        categoria: "Personalizados",
+        descricao: "Decore seu ambiente com criatividade, plaquinha topo de bolo personalizado.",
+        preco: "A partir de R$15,00",
+        imagem: "imagens/personalizados/plaquinhabolo.png"
+    },
+    {
+        nome: "Mão de Tarô",
+        categoria: "Decoração",
+        descricao: "Mão de Tarô.",
+        preco: "R$22,00",
+        imagem: "imagens/decorações/maodetaro.png"
+    },
+    {
+        nome: "Vaso Floral Pavão",
+        categoria: "Decoração",
+        descricao: "Vaso com 15cm de altura por 7cm de diâmetro.",
+        preco: "R$32,00",
+        imagem: "imagens/decorações/vasofloralpavão.png"
+    },
+    {
+        nome: "Balanço para mini Jesus",
+        categoria: "Decoração",
+        descricao: "balanço para mini jesus, NÃO ACOMPANHA O MINI JESUS!",
+        preco: "R$10,00",
+        imagem: "imagens/decorações/balançominijesus.png"
+    },
+    {
+        nome: "Capelinha para Mini Jesus",
+        categoria: "Decoração",
+        descricao: "Capelinha no modelo Kit Card, um cartão para montar com várias peças, o valor abaixo é para o cliente montar. NÃO ACOMPANHA O MINI JESUS!",
+        preco: "R$24,00",
+        imagem: "imagens/decorações/igrejajesus.png"
+    },
+    {
+        nome: "Chaveiro personalizado com seu nome",
+        categoria: "Personalizados",
+        descricao: "Um projeto feito conforme sua ideia, chaveiro personalizado com seu nome, podendo escolher as cores!.",
+        preco: "R$10,00",
+        imagem: "imagens/personalizados/personalizado.png"
+    },
+    {
+        nome: "Chaveiro brigadeiro abridor de latas",
+        categoria: "Personalizados",
+        descricao: "Um projeto feito conforme sua ideia, chaveiro personalizado com escrita pequena de sua escolha, podendo escolher as cores (a escrita será a mesma cor da base). o valor abaixo é sem a escrita!",
+        preco: "A partir de R$2,50",
+        imagem: "imagens/personalizados/brigadeiroabridor.png"
+    },
+    {
+        nome: "Estrela grande sensorial e fidget",
+        categoria: "Sensoriais e Fidget",
+        descricao: "estrela grande sensorial e fidget com 17cm de diâmetro (bem grande)",
+        preco: "R$32,00",
+        imagem: "imagens/fidget/estrelagrandefidget.png"
+    }
 ];
-
-const categoriesContainer = document.getElementById("categories");
-
-categoriesContainer.innerHTML = categorias.map(categoria => `
-  <div class="category-card" onclick="selecionarCategoria('${categoria.nome}')">
-    <img
-      src="${categoria.imagem}"
-      alt="${categoria.nome}"
-      onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
-    >
-    <div class="category-placeholder">3D</div>
-    <div class="category-overlay">
-      <h3>${categoria.nome}</h3>
-    </div>
-  </div>
-`).join("");
 
 let categoriaAtual = "Todos";
 
-const productsContainer = document.getElementById("products");
+const categoriesContainer = document.getElementById("categories");
 const filtersContainer = document.getElementById("filters");
+const productsContainer = document.getElementById("products");
 const searchInput = document.getElementById("search");
 const emptyMessage = document.getElementById("empty");
 
-function criarFiltros() {
-  const nomes = ["Todos", ...categorias.map(c => c.nome)];
+/* CRIAR CARDS DAS CATEGORIAS */
 
-  filtersContainer.innerHTML = nomes.map(categoria => `
-    <button
-      type="button"
-      class="filter-btn ${categoria === categoriaAtual ? "active" : ""}"
-      aria-pressed="${categoria === categoriaAtual}"
-      onclick="selecionarCategoria('${categoria}')"
-    >
-      <span>${categoria}</span>
-    </button>
-  `).join("");
+function criarCategorias() {
+    categoriesContainer.innerHTML = categorias.map(categoria => `
+        <div class="category-card"
+             onclick="selecionarCategoria('${categoria.nome}')">
+
+            <img src="${categoria.imagem}" alt="${categoria.nome}">
+
+            <h3>${categoria.nome}</h3>
+        </div>
+    `).join("");
 }
+
+/* CRIAR BOTÕES DE FILTRO */
+
+function criarFiltros() {
+    const todasCategorias = ["Todos", ...categorias.map(c => c.nome)];
+
+    filtersContainer.innerHTML = todasCategorias.map(categoria => `
+        <button
+            class="filter-btn ${categoria === categoriaAtual ? "active" : ""}"
+            onclick="selecionarCategoria('${categoria}')">
+            ${categoria}
+        </button>
+    `).join("");
+}
+
+/* SELECIONAR CATEGORIA */
 
 function selecionarCategoria(categoria) {
-  categoriaAtual = categoria;
-  criarFiltros();
-  mostrarProdutos();
+    categoriaAtual = categoria;
 
-  document.getElementById("catalogo").scrollIntoView({
-    behavior:"smooth"
-  });
+    criarFiltros();
+    mostrarProdutos();
+
+    document.getElementById("catalogo").scrollIntoView({
+        behavior: "smooth"
+    });
 }
 
-function mostrarProdutos() {
-  const pesquisa = searchInput.value.toLowerCase();
+/* CRIAR CARD DE PRODUTO */
 
-  const filtrados = produtos.filter(produto => {
-    const combinaCategoria =
-      categoriaAtual === "Todos" ||
-      produto.categoria === categoriaAtual;
-
-    const combinaPesquisa =
-      produto.nome.toLowerCase().includes(pesquisa) ||
-      produto.descricao.toLowerCase().includes(pesquisa) ||
-      produto.categoria.toLowerCase().includes(pesquisa);
-
-    return combinaCategoria && combinaPesquisa;
-  });
-
-  productsContainer.innerHTML = filtrados.map(produto => {
+function criarCard(produto) {
     const mensagem = encodeURIComponent(
-      `Olá! Tenho interesse no produto: ${produto.nome}.`
+        `Olá! Tenho interesse no produto: ${produto.nome} - ${produto.preco}`
     );
 
     return `
-      <article class="product">
-        <img
-          class="product-image"
-          src="${produto.imagem}"
-          alt="${produto.nome}"
-          onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"
-        >
-        <div class="image-placeholder">3D</div>
+        <div class="product-card">
 
-        <div class="product-info">
-          <span class="category-label">${produto.categoria}</span>
-          <h3>${produto.nome}</h3>
-          <p class="product-description">${produto.descricao}</p>
-          <div class="price">${produto.preco}</div>
-          <a class="button"
-            href="https://wa.me/${whatsapp}?text=${mensagem}"
-            target="_blank">
-            CONSULTAR / PEDIR
-          </a>
+            <img
+                src="${produto.imagem}"
+                alt="${produto.nome}"
+                loading="lazy"
+            >
+
+            <div class="product-info">
+
+                <h3>${produto.nome}</h3>
+
+                <div class="product-category">
+                    ${produto.categoria}
+                </div>
+
+                <p class="product-description">
+                    ${produto.descricao}
+                </p>
+
+                <div class="product-price">
+                    ${produto.preco}
+                </div>
+
+                <a
+                    class="whatsapp-btn"
+                    href="https://wa.me/${whatsapp}?text=${mensagem}"
+                    target="_blank">
+                    Comprar pelo WhatsApp
+                </a>
+
+            </div>
         </div>
-      </article>
     `;
-  }).join("");
-
-  emptyMessage.style.display = filtrados.length ? "none" : "block";
 }
 
-searchInput.addEventListener("input",mostrarProdutos);
+/* MOSTRAR PRODUTOS */
 
-document.getElementById("main-whatsapp").href =
-  `https://wa.me/${whatsapp}`;
+function mostrarProdutos() {
+    const busca = searchInput.value.toLowerCase().trim();
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+    let produtosFiltrados = produtos.filter(produto => {
+        const correspondeCategoria =
+            categoriaAtual === "Todos" ||
+            produto.categoria === categoriaAtual;
 
+        const correspondeBusca =
+            produto.nome.toLowerCase().includes(busca) ||
+            produto.descricao.toLowerCase().includes(busca) ||
+            produto.categoria.toLowerCase().includes(busca);
+
+        return correspondeCategoria && correspondeBusca;
+    });
+
+    productsContainer.innerHTML = "";
+
+    if (produtosFiltrados.length === 0) {
+        emptyMessage.style.display = "block";
+        return;
+    }
+
+    emptyMessage.style.display = "none";
+
+    /* VISUALIZAÇÃO DE TODOS OS PRODUTOS AGRUPADOS */
+
+    if (categoriaAtual === "Todos") {
+
+        categorias.forEach(categoria => {
+
+            const produtosDaCategoria = produtosFiltrados.filter(
+                produto => produto.categoria === categoria.nome
+            );
+
+            if (produtosDaCategoria.length === 0) {
+                return;
+            }
+
+            const grupo = document.createElement("div");
+            grupo.className = "product-group";
+
+            grupo.innerHTML = `
+                <h3 class="product-group-title">
+                    ${categoria.nome}
+                </h3>
+
+                <div class="product-group-products">
+                    ${produtosDaCategoria.map(criarCard).join("")}
+                </div>
+            `;
+
+            productsContainer.appendChild(grupo);
+        });
+
+    } else {
+
+        /* VISUALIZAÇÃO DE UMA CATEGORIA ESPECÍFICA */
+
+        productsContainer.innerHTML = produtosFiltrados
+            .map(criarCard)
+            .join("");
+    }
+}
+
+/* BUSCA */
+
+searchInput.addEventListener("input", mostrarProdutos);
+
+/* INICIALIZAÇÃO */
+
+criarCategorias();
 criarFiltros();
 mostrarProdutos();
+
 </script>
 
 </body>
