@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -29,6 +30,10 @@ body {
     background: var(--background);
     color: var(--text);
     line-height: 1.5;
+}
+
+body.modal-open {
+    overflow: hidden;
 }
 
 header {
@@ -193,8 +198,6 @@ section {
     margin-bottom: 22px;
 }
 
-/* TÍTULOS DAS CATEGORIAS NA VISUALIZAÇÃO TODOS */
-
 .product-group-title {
     font-size: 24px;
     color: var(--orange);
@@ -227,12 +230,30 @@ section {
     border-color: var(--orange);
 }
 
+/* IMAGEM CLICÁVEL */
+
+.product-image-button {
+    display: block;
+    width: 100%;
+    border: none;
+    padding: 0;
+    background: #171717;
+    cursor: zoom-in;
+    overflow: hidden;
+}
+
 .product-card img {
+    display: block;
     width: 100%;
     height: 280px;
     object-fit: contain;
     background: #171717;
     padding: 8px;
+    transition: transform 0.25s;
+}
+
+.product-image-button:hover img {
+    transform: scale(1.04);
 }
 
 .product-info {
@@ -289,6 +310,70 @@ section {
     color: var(--muted);
     padding: 30px;
     grid-column: 1 / -1;
+}
+
+/* VISUALIZADOR DE IMAGENS */
+
+.image-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.94);
+    justify-content: center;
+    align-items: center;
+    padding: 55px 20px 25px;
+}
+
+.image-modal.open {
+    display: flex;
+}
+
+.image-modal img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 5px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    width: 45px;
+    height: 45px;
+    border: 1px solid #555;
+    border-radius: 50%;
+    background: #222;
+    color: white;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+
+.modal-close:hover {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #111;
+}
+
+.modal-hint {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+    pointer-events: none;
 }
 
 /* SOBRE E CONTATO */
@@ -407,6 +492,22 @@ footer {
         padding: 9px 12px;
         font-size: 12px;
     }
+
+    .image-modal {
+        padding: 55px 10px 30px;
+    }
+
+    .modal-close {
+        top: 10px;
+        right: 12px;
+        width: 40px;
+        height: 40px;
+        font-size: 27px;
+    }
+
+    .modal-hint {
+        bottom: 8px;
+    }
 }
 </style>
 </head>
@@ -468,6 +569,7 @@ footer {
         class="contact-btn"
         href="https://wa.me/5524981829765"
         target="_blank"
+        rel="noopener noreferrer"
     >
         Fale conosco pelo WhatsApp
     </a>
@@ -476,6 +578,32 @@ footer {
 <footer>
     © 2026 LSN Impressão 3D - Todos os direitos reservados.
 </footer>
+
+<!-- JANELA DE IMAGEM AMPLIADA -->
+
+<div
+    class="image-modal"
+    id="imageModal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Imagem ampliada do produto"
+    aria-hidden="true"
+>
+    <button
+        class="modal-close"
+        id="modalClose"
+        type="button"
+        aria-label="Fechar imagem"
+    >
+        &times;
+    </button>
+
+    <img id="modalImage" src="" alt="Imagem ampliada do produto">
+
+    <div class="modal-hint">
+        Toque fora da imagem ou no X para fechar
+    </div>
+</div>
 
 <script>
 const whatsapp = "5524981829765";
@@ -808,7 +936,7 @@ const produtos = [
         descricao: "jogo divertido de equilibrar peças geométricas, podendo jogar com quantas pessoas quiser, o kit vem com 40 peças, 1 cor por kit",
         preco: "R$25,00",
         imagem: "imagens/fidget/jogoequilibrio.png"
-}
+    }
 ];
 
 let categoriaAtual = "Todos";
@@ -818,6 +946,54 @@ const filtersContainer = document.getElementById("filters");
 const productsContainer = document.getElementById("products");
 const searchInput = document.getElementById("search");
 const emptyMessage = document.getElementById("empty");
+
+const imageModal = document.getElementById("imageModal");
+const modalImage = document.getElementById("modalImage");
+const modalClose = document.getElementById("modalClose");
+
+/* ABRIR IMAGEM AMPLIADA */
+
+function abrirImagem(imagem, nome) {
+    modalImage.src = imagem;
+    modalImage.alt = nome;
+
+    imageModal.classList.add("open");
+    imageModal.setAttribute("aria-hidden", "false");
+
+    document.body.classList.add("modal-open");
+    modalClose.focus();
+}
+
+/* FECHAR IMAGEM AMPLIADA */
+
+function fecharImagem() {
+    imageModal.classList.remove("open");
+    imageModal.setAttribute("aria-hidden", "true");
+
+    document.body.classList.remove("modal-open");
+
+    modalImage.src = "";
+}
+
+/* EVENTOS DO VISUALIZADOR */
+
+modalClose.addEventListener("click", fecharImagem);
+
+imageModal.addEventListener("click", function(event) {
+    if (event.target === imageModal) {
+        fecharImagem();
+    }
+});
+
+modalImage.addEventListener("click", function(event) {
+    event.stopPropagation();
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape" && imageModal.classList.contains("open")) {
+        fecharImagem();
+    }
+});
 
 /* CRIAR CARDS DAS CATEGORIAS */
 
@@ -870,11 +1046,18 @@ function criarCard(produto) {
     return `
         <div class="product-card">
 
-            <img
-                src="${produto.imagem}"
-                alt="${produto.nome}"
-                loading="lazy"
+            <button
+                class="product-image-button"
+                type="button"
+                onclick="abrirImagem('${produto.imagem}', '${produto.nome.replace(/'/g, "\\'")}')"
+                aria-label="Ampliar imagem de ${produto.nome}"
             >
+                <img
+                    src="${produto.imagem}"
+                    alt="${produto.nome}"
+                    loading="lazy"
+                >
+            </button>
 
             <div class="product-info">
 
@@ -895,7 +1078,9 @@ function criarCard(produto) {
                 <a
                     class="whatsapp-btn"
                     href="https://wa.me/${whatsapp}?text=${mensagem}"
-                    target="_blank">
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
                     Comprar pelo WhatsApp
                 </a>
 
