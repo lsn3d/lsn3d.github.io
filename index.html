@@ -203,34 +203,6 @@ nav a:hover {color:var(--orange)}
 }
 
 .products {
-  .product-group {
-  grid-column: 1 / -1;
-  margin-bottom: 22px;
-}
-
-.product-group-title {
-  font-size: 22px;
-  color: var(--orange);
-  border-bottom: 1px solid #383838;
-  padding-bottom: 9px;
-  margin-bottom: 16px;
-}
-
-.product-group-products {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 20px;
-}
-
-@media(max-width:600px) {
-  .product-group-products {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 12px;
-  }
-  .product-group-title {
-    font-size: 19px;
-  }
-}
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
   gap:20px;
@@ -634,60 +606,6 @@ function mostrarProdutos() {
 
     return combinaCategoria && combinaPesquisa;
   });
-
-  function criarCard(produto) {
-    const mensagem = encodeURIComponent(
-      `Olá! Tenho interesse no produto: ${produto.nome}.`
-    );
-
-    return `
-      <article class="product">
-        <img
-          class="product-image"
-          src="${produto.imagem}"
-          alt="${produto.nome}"
-          onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"
-        >
-        <div class="image-placeholder">3D</div>
-
-        <div class="product-info">
-          <span class="category-label">${produto.categoria}</span>
-          <h3>${produto.nome}</h3>
-          <p class="product-description">${produto.descricao}</p>
-          <div class="price">${produto.preco}</div>
-          <a class="button"
-            href="https://wa.me/${whatsapp}?text=${mensagem}"
-            target="_blank">
-            CONSULTAR / PEDIR
-          </a>
-        </div>
-      </article>
-    `;
-  }
-
-  if (categoriaAtual === "Todos") {
-    productsContainer.innerHTML = categorias.map(categoria => {
-      const produtosDaCategoria = filtrados.filter(
-        produto => produto.categoria === categoria.nome
-      );
-
-      if (!produtosDaCategoria.length) return "";
-
-      return `
-        <section class="product-group">
-          <h3 class="product-group-title">${categoria.nome}</h3>
-          <div class="product-group-products">
-            ${produtosDaCategoria.map(criarCard).join("")}
-          </div>
-        </section>
-      `;
-    }).join("");
-  } else {
-    productsContainer.innerHTML = filtrados.map(criarCard).join("");
-  }
-
-  emptyMessage.style.display = filtrados.length ? "none" : "block";
-}
 
   productsContainer.innerHTML = filtrados.map(produto => {
     const mensagem = encodeURIComponent(
