@@ -203,6 +203,34 @@ nav a:hover {color:var(--orange)}
 }
 
 .products {
+  .product-group {
+  grid-column: 1 / -1;
+  margin-bottom: 22px;
+}
+
+.product-group-title {
+  font-size: 22px;
+  color: var(--orange);
+  border-bottom: 1px solid #383838;
+  padding-bottom: 9px;
+  margin-bottom: 16px;
+}
+
+.product-group-products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+}
+
+@media(max-width:600px) {
+  .product-group-products {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+  }
+  .product-group-title {
+    font-size: 19px;
+  }
+}
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
   gap:20px;
